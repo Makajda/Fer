@@ -1,11 +1,34 @@
-﻿using SkiaSharp.Views.Maui;
+﻿using System.Globalization;
 
 namespace Ferp.Views;
 public partial class MainPage : ContentPage {
+    readonly Settings settings;
+    readonly MainService mainService;
     public MainPage() {
         InitializeComponent();
+
+        settings = new(new Storage(), 1.5f);
+        mainService = new(settings);
+        mainService.Initialize(canvasView.InvalidateSurface);
+        BindingContext = mainService;
+        SetBinding(BackgroundColorProperty, Binding.Create<Settings, SKColor>(static n => n.BackgroundColor, BindingMode.Default, new SKColorToColorConverter(), null, null, settings));
     }
-    async void ContentPage_Loaded(object _, EventArgs e) => await Task.CompletedTask;
+    async void ContentPage_Loaded(object _, EventArgs e) {
+        using StreamReader file = File.OpenText(@"C:\depo\work\Fer\cities15000.txt");
+        Mapa mapa = new();
+        string? line, s = null;
+        int count = 1000000000;
+        while ((line = await file.ReadLineAsync()) != null && --count > 0) {
+            string[] parts = line.Split('\t');
+            int population = int.Parse(parts[14]);
+            if (population < 10_000_000) continue;
+            Place place = new() { Name = parts[1], Latitude = double.Parse(parts[4], CultureInfo.InvariantCulture), Longitude = double.Parse(parts[5], CultureInfo.InvariantCulture), Population = population };
+            s += $"City: {place.Name}, population={place.Population:N0} Latitude: {place.Latitude}, Longitude: {place.Longitude}{Environment.NewLine}";
+            mapa.Places.Add(place);
+        }
+
+        //TODO: save to file mapa
+    }
     void CanvasView_SizeChanged(object _, EventArgs e) { }
     void CanvasView_PaintSurface(object _, SKPaintSurfaceEventArgs e) { }
     async void CanvasView_Tapped(object _, TappedEventArgs e) => await Task.CompletedTask;
