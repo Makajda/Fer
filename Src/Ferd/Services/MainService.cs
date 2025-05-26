@@ -1,14 +1,11 @@
 ﻿namespace Ferd.Services;
-public class MainService : BindableBase, IDisposable {
-    readonly Settings settings;
+public class MainService(Settings settings) : BindableBase, IDisposable {
     Action redraw = default!;
-    public MainService(Settings settings) {
-        this.settings = settings;
-        DrawService = new(settings);
-    }
-    public DrawService DrawService { get; set; }
-    public void Initialize(Action invalidateSurface) {
+    public DrawService DrawService { get; private set; } = default!;
+    public void Initialize(Mapa mapa, Action invalidateSurface) {
         redraw = invalidateSurface;
+        DrawService = new(mapa, settings);
+        redraw();
     }
     public void Dispose() {
         GC.SuppressFinalize(this);

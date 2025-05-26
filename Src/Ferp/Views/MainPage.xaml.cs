@@ -9,7 +9,6 @@ public partial class MainPage : ContentPage {
 
         settings = new(new Storage(), 1.5f);
         mainService = new(settings);
-        mainService.Initialize(canvasView.InvalidateSurface);
         BindingContext = mainService;
         SetBinding(BackgroundColorProperty, Binding.Create<Settings, SKColor>(static n => n.BackgroundColor, BindingMode.Default, new SKColorToColorConverter(), null, null, settings));
     }
@@ -28,10 +27,13 @@ public partial class MainPage : ContentPage {
         }
 
         //TODO: save to file mapa
+        mainService.Initialize(mapa, canvasView.InvalidateSurface);
     }
     void CanvasView_SizeChanged(object _, EventArgs e) { }
-    void CanvasView_PaintSurface(object _, SKPaintSurfaceEventArgs e) { }
+    void CanvasView_PaintSurface(object _, SKPaintSurfaceEventArgs e) => mainService.DrawService?.Draw(e.Surface.Canvas);
     async void CanvasView_Tapped(object _, TappedEventArgs e) => await Task.CompletedTask;
     void CanvasView_PanUpdated(object _, PanUpdatedEventArgs e) { }
     void CanvasView_PinchUpdated(object _, PinchGestureUpdatedEventArgs e) { }
+
+    void Button_Clicked(object sender, EventArgs e) => App.Current?.Quit();
 }

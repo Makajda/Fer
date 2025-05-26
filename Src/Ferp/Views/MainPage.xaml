@@ -26,8 +26,9 @@
             </skia:SKCanvasView.GestureRecognizers>
         </skia:SKCanvasView>
 
-        <HorizontalStackLayout Spacing="3" HorizontalOptions="End" VerticalOptions="Start" Opacity="0.93" Margin="10,10,217,10">
-        </HorizontalStackLayout>
+        <Grid HorizontalOptions="End" VerticalOptions="Fill">
+            <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Fill" WidthRequest="300"/>
+        </Grid>
     </Grid>
 
 </ContentPage>

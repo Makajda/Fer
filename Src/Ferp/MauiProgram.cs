@@ -33,7 +33,7 @@ public static class MauiProgram {
                     if (appWindow is not null) {
                         var displayArea = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(id, Microsoft.UI.Windowing.DisplayAreaFallback.Nearest);
                         if (displayArea is not null)
-                            appWindow.Move(new((displayArea.WorkArea.Width - appWindow.Size.Width) / 2, (displayArea.WorkArea.Height - appWindow.Size.Height) / 2));
+                            appWindow.Move(new((displayArea.WorkArea.Width - appWindow.Size.Width), (displayArea.WorkArea.Height - appWindow.Size.Height) / 2));
                     }
                 });
             });
