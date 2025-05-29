@@ -1,0 +1,62 @@
+﻿namespace Ferd.Common;
+public static class Poluses {
+    public static void Wiki(List<Place> items, string prefix = "") {
+        items.Add(new(70.5f, -96.2f, $"{prefix}1900"));
+        items.Add(new(71.8f, -98, $"{prefix}1925"));
+        items.Add(new(74.6f, -100.8f, $"{prefix}1950"));
+        items.Add(new(74, 42, -94, -54, $"{prefix}1962"));
+        items.Add(new(76.2f, -100.7f, $"{prefix}1975"));
+        items.Add(new(78, 18, -104, 0, $"{prefix}1994"));
+        items.Add(new(81, -109.7f, $"{prefix}1900"));
+        items.Add(new(81, 18, -110, -48, $"{prefix}2001"));
+        items.Add(new(82, 42, -114, -24, $"{prefix}2005"));
+        items.Add(new(85, -132.6f, $"{prefix}2010"));
+        items.Add(new(85.9f, -147, $"{prefix}2012"));
+        items.Add(new(85.9f, -148, $"{prefix}2013"));
+        items.Add(new(86.494f, -162.867f, $"{prefix}2020"));
+        items.Add(new(86.4f, 156.786f, $"{prefix}2021"));
+        items.Add(new(85.6f, 139.27f, $"{prefix}2025"));
+        items.Add(new(84.72f, 126.07f, $"{prefix}2030"));
+    }
+    public static void ChatGpt(List<Place> items, string prefix = "") {
+        items.Add(new(70.0f, -96f, $"{prefix}1900"));
+        items.Add(new(70.1f, -99.1f, $"{prefix}1920"));
+        items.Add(new(71.3f, -100f, $"{prefix}1940"));
+        items.Add(new(72.6f, -101.4f, $"{prefix}1960"));
+        items.Add(new(76.5f, -100f, $"{prefix}1980"));
+        items.Add(new(80.7f, -109.7f, $"{prefix}2000"));
+        items.Add(new(82.7f, -114.4f, $"{prefix}2005"));
+        items.Add(new(84.9f, -131f, $"{prefix}2010"));
+        items.Add(new(86.4f, -160f, $"{prefix}2015"));
+        items.Add(new(86.5f, 164f, $"{prefix}2020"));
+        items.Add(new(86.9f, 191.4f, $"{prefix}2025"));
+    }
+    public static void IGRF_VMM(List<Place> items, string prefix = "") {
+        items.Add(new(76.15f, -100.64f, $"{prefix}1975"));
+        items.Add(new(76.91f, -101.68f, $"{prefix}1980"));
+        items.Add(new(77.40f, -102.61f, $"{prefix}1985"));
+        items.Add(new(78.09f, -103.68f, $"{prefix}1990"));
+        items.Add(new(79.09f, -105.42f, $"{prefix}1995"));
+        items.Add(new(80.97f, -109.64f, $"{prefix}2000"));
+        items.Add(new(83.19f, -118.24f, $"{prefix}2005"));
+        items.Add(new(85.02f, -132.84f, $"{prefix}2010"));
+        items.Add(new(86.31f, -160.47f, $"{prefix}2015"));
+        items.Add(new(86.49f, 162.80f, $"{prefix}2020"));
+        items.Add(new(85.73f, 138.65f, $"{prefix}2025"));
+    }
+    public static void Adop(List<Place> items, string prefix = "") {
+        items.Add(new(90, 0, $"{prefix}NPol"));
+        items.Add(new(0, 0, $"{prefix}Eq"));
+        items.Add(new(72.5f, -40.5f, $"{prefix}Greenland"));
+        items.Add(new(21.4f, -158f, $"{prefix}Perl Harbor"));
+        items.Add(new(37.5f, -122.5f, $"{prefix}San Francisco"));
+        items.Add(new(62, -136, $"{prefix}Alaska"));
+        items.Add(new(55, 160, $"{prefix}Kamchatka"));
+        items.Add(new(66, 168.8f, $"{prefix}Bering"));
+        items.Add(new(68, -103.4f, $"{prefix}Ellice River"));
+        items.Add(new(51, 28, 40, -1, 0, 0, $"{prefix}Greenwich"));
+    }
+    public static void Snippet(List<Place> items, string prefix = "") {
+        items.Add(new(0f, 0f, $"{prefix}"));
+    }
+}

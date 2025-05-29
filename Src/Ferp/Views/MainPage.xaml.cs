@@ -20,11 +20,16 @@ public partial class MainPage : ContentPage {
         while ((line = await file.ReadLineAsync()) != null && --count > 0) {
             string[] parts = line.Split('\t');
             int population = int.Parse(parts[14]);
-            if (population < 6_000_000) continue;
+            if (population < 3_000_000) continue;
             Place place = new() { Name = parts[1], Latitude = float.Parse(parts[4], CultureInfo.InvariantCulture), Longitude = float.Parse(parts[5], CultureInfo.InvariantCulture), Population = population };
             s += $"City: {place.Name}, population={place.Population:N0} Latitude: {place.Latitude}, Longitude: {place.Longitude}{Environment.NewLine}";
             mapa.Places.Add(place);
         }
+
+        Poluses.Adop(mapa.Places);
+        Poluses.Wiki(mapa.Places);
+        //Poluses.ChatGpt(mapa.Places, "c");
+        //Poluses.IGRF_VMM(mapa.Places, "i");
 
         //TODO: save to file mapa
         mainService.Initialize(mapa, canvasView.InvalidateSurface);

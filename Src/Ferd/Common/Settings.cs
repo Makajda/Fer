@@ -12,12 +12,12 @@ public class Settings : BindableBase {
     public SKColor TextColor { get => field; set => Setp(ref field, value); }
     internal SKColor DimedColor { get; set; }
 
-    public float Radius { get => field; set => Setp(ref field, value); } = 1;
+    public float Radius { get => field; set => Setp(ref field, value); } = 4;
     public float Radimi { get => field; set => Setp(ref field, value); } = 5;
     public float TextIndent { get => field; set => Setp(ref field, value); } = 1;
     public float Indent { get => field; set => Setp(ref field, value); } = 8;
     public float Thick { get => field; set => Setp(ref field, value); } = 2;
-    public float FontSize { get => field; set => Setp(ref field, value); } = 11;
+    public float FontSize { get => field; set => Setp(ref field, value); } = 12;
     public float Magfac { get => field; set => Setp(ref field, value); } = 2.2f;
 
 
