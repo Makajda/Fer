@@ -44,6 +44,11 @@ public static class Poluses {
         items.Add(new(86.49f, 162.80f, $"{prefix}2020"));
         items.Add(new(85.73f, 138.65f, $"{prefix}2025"));
     }
+    public static void NOAA(List<Place> items, string prefix = "") {
+        items.Add(new(77.95f, -103.47f, $"{prefix}1990"));
+        items.Add(new(80.57f, -108.61f, $"{prefix}2000"));
+        items.Add(new(86.57f, -190.39f, $"{prefix}2020"));
+    }
     public static void Adop(List<Place> items, string prefix = "") {
         items.Add(new(90, 0, $"{prefix}NPol"));
         items.Add(new(0, 0, $"{prefix}Eq"));

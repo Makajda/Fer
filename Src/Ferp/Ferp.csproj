@@ -84,8 +84,4 @@
 		<GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
 		<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
 	</PropertyGroup>
-
-	<ItemGroup Condition="$(TargetFramework.Contains('-windows')) And $(DefineConstants.Contains('WINEDIT'))">
-		<ProjectReference Include="..\Fere\Fere.csproj" />
-	</ItemGroup>
 </Project>

@@ -1,6 +1,0 @@
-<Project>
-	<PropertyGroup>
-		<BaseIntermediateOutputPath >..\..\bin\e-obj\</BaseIntermediateOutputPath>
-		<BaseOutputPath >..\..\bin\e-bin\</BaseOutputPath>
-	</PropertyGroup>
-</Project>

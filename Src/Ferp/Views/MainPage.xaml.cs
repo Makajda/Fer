@@ -27,7 +27,8 @@ public partial class MainPage : ContentPage {
         }
 
         Poluses.Adop(mapa.Places);
-        Poluses.Wiki(mapa.Places);
+        Poluses.NOAA(mapa.Places);
+        //Poluses.Wiki(mapa.Places);
         //Poluses.ChatGpt(mapa.Places, "c");
         //Poluses.IGRF_VMM(mapa.Places, "i");
 

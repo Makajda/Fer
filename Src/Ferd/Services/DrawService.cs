@@ -28,8 +28,9 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
         //(float x, float y) = Pol(mapa.Places.First(p => p.Name == "Greenwich"));
         //canvas.DrawCircle(x, y, 1900, paintLine);
 
-        //Arc(mapa.Places.First(p => p.Name == "1975"), mapa.Places.First(p => p.Name == "2025"), 6250 * losca, 5400, "igrf");
-        Arc(new(74, 42, -94, -54, "62"), new(84.72f, 126.07f, "30"), 4235 * losca, "wiki");
+        Arc(mapa.Places.First(p => p.Name == "2000"), mapa.Places.First(p => p.Name == "2020"), 6250 * losca, "noaa");
+        //Arc(mapa.Places.First(p => p.Name == "1975"), mapa.Places.First(p => p.Name == "2025"), 6250 * losca, "igrf");
+        //Arc(new(74, 42, -94, -54, "62"), new(84.72f, 126.07f, "30"), 4235 * losca, "wiki");
     }
 
     void Arc(Place p1, Place p2, float distance, string name) {
