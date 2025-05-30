@@ -1,14 +1,21 @@
 ﻿namespace Ferd.Services;
-public class MainService(Settings settings) : BindableBase, IDisposable {
+public class MainService : BindableBase, IDisposable {
     Action redraw = default!;
+    public MainService(Settings settings) {
+        Settings = settings;
+        Settings.PropertyChanged += DrawPropertyChanged;
+    }
+    public Settings Settings { get; }
     public DrawService DrawService { get; private set; } = default!;
     public void Initialize(Mapa mapa, Action invalidateSurface) {
         redraw = invalidateSurface;
-        DrawService = new(mapa, settings);
+        DrawService = new(mapa, Settings);
         redraw();
     }
     public void Dispose() {
         GC.SuppressFinalize(this);
+        Settings.PropertyChanged -= DrawPropertyChanged;
         DrawService.Dispose();
     }
+    void DrawPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => redraw();
 }

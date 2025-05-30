@@ -5,6 +5,7 @@
              xmlns:services="clr-namespace:Ferd.Services;assembly=Ferd"
              x:DataType="services:MainService"
              Loaded="ContentPage_Loaded"
+             BackgroundColor="White"
              x:Class="Ferp.Views.MainPage"
              Shell.FlyoutBehavior="Disabled"
              Shell.NavBarIsVisible="False"
@@ -14,6 +15,11 @@
         <Style TargetType="ImageButton">
             <Setter Property="WidthRequest" Value="50"/>
             <Setter Property="HeightRequest" Value="50"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="Body"/>
+            <Setter Property="TextColor" Value="Black"/>
         </Style>
     </ContentPage.Resources>
 
@@ -26,9 +32,21 @@
             </skia:SKCanvasView.GestureRecognizers>
         </skia:SKCanvasView>
 
-        <Grid HorizontalOptions="End" VerticalOptions="Fill">
-            <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Fill" WidthRequest="300"/>
-        </Grid>
+        <VerticalStackLayout Spacing="5" HorizontalOptions="End">
+            <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start" WidthRequest="300"/>
+
+            <!--Scale-->
+            <Label Text="{Binding Settings.Scale, StringFormat='scale {0}'}"/>
+            <Slider Value="{Binding Settings.Scale}" Maximum="10"/>
+
+            <!--Losca-->
+            <Label Text="{Binding Settings.Losca, StringFormat='losca {0}'}"/>
+            <Slider Value="{Binding Settings.Losca}"/>
+
+            <!--Dice-->
+            <Label Text="{Binding Settings.Dice, StringFormat='dice {0}'}"/>
+            <Slider Value="{Binding Settings.Dice}" Maximum="12000" Minimum="2000"/>
+        </VerticalStackLayout>
     </Grid>
 
 </ContentPage>

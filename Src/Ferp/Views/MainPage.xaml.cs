@@ -10,7 +10,6 @@ public partial class MainPage : ContentPage {
         settings = new(new Storage(), 1.5f);
         mainService = new(settings);
         BindingContext = mainService;
-        SetBinding(BackgroundColorProperty, Binding.Create<Settings, SKColor>(static n => n.BackgroundColor, BindingMode.Default, new SKColorToColorConverter(), null, null, settings));
     }
     async void ContentPage_Loaded(object _, EventArgs e) {
         using StreamReader file = File.OpenText(@"C:\depo\work\Fer\cities15000.txt");
@@ -26,12 +25,7 @@ public partial class MainPage : ContentPage {
             mapa.Places.Add(place);
         }
 
-        Poluses.Adop(mapa.Places);
-        Poluses.NOAA(mapa.Places);
-        //Poluses.Wiki(mapa.Places);
-        //Poluses.ChatGpt(mapa.Places, "c");
-        //Poluses.IGRF_VMM(mapa.Places, "i");
-
+        Poluses.Add(mapa.Places);
         //TODO: save to file mapa
         mainService.Initialize(mapa, canvasView.InvalidateSurface);
     }
