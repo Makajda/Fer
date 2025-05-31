@@ -35,6 +35,18 @@
         <VerticalStackLayout Spacing="5" HorizontalOptions="End">
             <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start" WidthRequest="300"/>
 
+            <!--VisibleText-->
+            <Label Text="VisibleText"/>
+            <CheckBox IsChecked="{Binding Settings.VisibleText}"/>
+
+            <!--D00-->
+            <Label Text="{Binding Settings.D00, StringFormat='d00 {0}'}"/>
+            <Slider Value="{Binding Settings.D00}" Maximum="11000" Minimum="10000"/>
+
+            <!--D90-->
+            <Label Text="{Binding Settings.D90, StringFormat='d90 {0}'}"/>
+            <Slider Value="{Binding Settings.D90}" Maximum="21000" Minimum="20000"/>
+
             <!--Scale-->
             <Label Text="{Binding Settings.Scale, StringFormat='scale {0}'}"/>
             <Slider Value="{Binding Settings.Scale}" Maximum="10"/>
@@ -45,7 +57,11 @@
 
             <!--Dice-->
             <Label Text="{Binding Settings.Dice, StringFormat='dice {0}'}"/>
-            <Slider Value="{Binding Settings.Dice}" Maximum="12000" Minimum="2000"/>
+            <Slider Value="{Binding Settings.Dice}" Maximum="14000" Minimum="2000"/>
+
+            <!--Pole-->
+            <Label Text="{Binding Pole, StringFormat='pole {0}'}"/>
+            <Slider Value="{Binding Pole}" Maximum="12000" Minimum="2000"/>
         </VerticalStackLayout>
     </Grid>
 

@@ -25,7 +25,6 @@ public partial class MainPage : ContentPage {
             mapa.Places.Add(place);
         }
 
-        Poluses.Add(mapa.Places);
         //TODO: save to file mapa
         mainService.Initialize(mapa, canvasView.InvalidateSurface);
     }
