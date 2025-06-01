@@ -7,7 +7,6 @@ public class MainService : BindableBase, IDisposable {
     }
     public Settings Settings { get; }
     public DrawService DrawService { get; private set; } = default!;
-    public float Pole { get; private set; }
     public void Initialize(Mapa mapa, Action invalidateSurface) {
         redraw = invalidateSurface;
         Poles.Add(mapa.Places);

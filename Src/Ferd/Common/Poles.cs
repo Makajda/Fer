@@ -3,14 +3,15 @@ public static class Poles {
     public static void Add(List<Place> items, string prefix = "") {
         Adop(items);
 
-        Wiki(items, "w");
-        ChatGpt(items, "c");
-        IGRF_VMM(items, "i");
-        NOAA(items, "a");
+        //Wiki(items, "w");
+        //ChatGpt(items, "c");
+        //IGRF_VMM(items, "i");
+        //NOAA(items, "a");
         Expeditions(items, "x");
     }
     static void Adop(List<Place> items, string prefix = "") {
         items.Add(new(90, 0, "NPol"));
+        items.Add(new(-90, 0, "Mcenter"));
         items.Add(new(0, 0, "Eq"));
         items.Add(new(72.5f, -40.5f, "Greenland"));
         items.Add(new(21.4f, -158f, "Perl Harbor"));
@@ -18,6 +19,7 @@ public static class Poles {
         items.Add(new(62, -136, "Alaska"));
         items.Add(new(55, 160, "Kamchatka"));
         items.Add(new(66, 168.8f, "Bering"));
+        items.Add(new(-41, -17, -20, 174, 46, 38, "Wellington"));
     }
     static void Wiki(List<Place> items, string prefix = "") {
         items.Add(new(70.5f, -96.2f, $"{prefix}1900"));

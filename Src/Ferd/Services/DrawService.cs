@@ -3,6 +3,7 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
     readonly SKFont font = new(SKTypeface.Default, settings.FontSize);
     readonly SKPaint paintGreen = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = settings.Thick, Color = SKColors.Green };
     readonly SKPaint paintBlue = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = settings.Thick, Color = SKColors.Blue };
+
     readonly SKPaint paintPlace = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Fill, Color = SKColors.Red };
     readonly SKPaint paintName = new() { IsAntialias = true, Style = SKPaintStyle.Fill, StrokeWidth = 1 };
     readonly SKPath path = new();
@@ -25,7 +26,7 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
         canvas.Clear(SKColors.White);
         canvas.Scale(settings.Scale);
 
-        foreach (var item in mapa.Places) DrawPlace(Coord(item), item.Name);
+        foreach (var item in mapa.Places) DrawPlace(item);
 
         //(float x, float y) = Pol(mapa.Places.First(p => p.Name == "Greenwich"));
         //canvas.DrawCircle(x, y, 1900, paintLine);
@@ -36,8 +37,26 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
         //Arc(mapa.Places.First(p => p.Name == "w1975"), mapa.Places.First(p => p.Name == "w2021"), "all");
 
         canvas.DrawCircle(Coord(new(-90, 0, "D90")), settings.D90 * settings.Losca, paintBlue);
-        canvas.DrawCircle(Coord(new(0, 0, "D00")), settings.D00 * settings.Losca, paintGreen);
+        //canvas.DrawCircle(Coord(new(0, 0, "D00")), settings.D00 * settings.Losca, paintGreen);
+
+        SKPoint c = Coord(mapa.Places.First(p => p.Name == "Mcenter"));
+        SKPoint a = Coord(mapa.Places.First(p => p.Name == "x2001"));
+        float radius = Givend.Dist(a, c);
+        float ron = settings.Mpole * MathF.PI / 180;
+        float x = c.X + radius * MathF.Cos(ron);
+        float y = c.Y + radius * MathF.Sin(ron);
+        DrawPlace(new(x, y), "mpol");
+
+        float sunra = (sunmin + settings.Season * 1000) * settings.Losca;
+        canvas.DrawCircle(x, y, sunra, paintGreen);
+        ron = settings.Sunday * MathF.PI / 12;
+        x = x + sunra * MathF.Cos(ron);
+        y = y + sunra * MathF.Sin(ron);
+        DrawPlace(new(x, y), "sun");
     }
+
+    const float sunmin = 9000;
+    readonly SKPoint shift = new(900, 500);
 
     void Arc(Place p1, Place p2, string name) {
         SKPoint m1 = Coord(p1);
@@ -53,23 +72,16 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
     }
 
     SKPoint Coord(Place item) {
-        //const float lat = 40075.696f / 360;//1 degree equator
-        const float lon = 40008.55f / 360;//1 degree meridian
-        const float shiftx = 900;
-        const float shifty = 500;
-
-        float p = (90 - item.Latitude) * lon;
+        const float lon = 40008.55f / 360;//1 degree meridian, const float lat = 40075.696f / 360;//1 degree equator
+        float p = (90 - item.Latitude) * lon * settings.Losca;
         float ron = item.Longitude * MathF.PI / 180;
-        return new(item.Longitude >= 0
-            ? shiftx + settings.Losca * p * MathF.Sin(ron)
-            : shiftx - settings.Losca * p * MathF.Sin(-ron), shifty + settings.Losca * p * MathF.Cos(ron));
+        return new(shift.X + p * MathF.Sin(ron), shift.Y + p * MathF.Cos(ron));
     }
 
+    void DrawPlace(Place item) => DrawPlace(Coord(item), item.Name);
     void DrawPlace(SKPoint point, string name) {
         canvas.DrawCircle(point, settings.Radius, paintPlace);
-        if (settings.VisibleText) {
-            //canvas.DrawText($"{item.Name} {item.Latitude:N0} {item.Longitude:N0}", x + settings.Radius + settings.TextIndent, y + settings.Radius, font, paintName);
+        if (settings.VisibleText)
             canvas.DrawText($"{name}", point.X + settings.Radius + settings.TextIndent, point.Y + settings.Radius, font, paintName);
-        }
     }
 }
