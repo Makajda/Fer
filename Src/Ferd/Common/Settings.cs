@@ -10,7 +10,7 @@ public class Settings : BindableBase {
     public float D00 { get => field = storage.Get(nameof(D00), 10300); set => Setp(ref field, value, () => storage.Set(nameof(D00), value)); }
     public float D90 { get => field = storage.Get(nameof(D90), 20500); set => Setp(ref field, value, () => storage.Set(nameof(D90), value)); }
     public float Mpole { get => field = storage.Get(nameof(Mpole), 0f); set => Setp(ref field, value, () => storage.Set(nameof(Mpole), value)); }
-    public float Sunday { get => field = storage.Get(nameof(Sunday), 0f); set => Setp(ref field, value, () => storage.Set(nameof(Sunday), value)); }
+    public float Day { get => field = storage.Get(nameof(Day), 0f); set => Setp(ref field, value, () => storage.Set(nameof(Day), value)); }
     public float Season { get => field = storage.Get(nameof(Season), 0f); set => Setp(ref field, value, () => storage.Set(nameof(Season), value)); }
 
     public float Radius { get => field; set => Setp(ref field, value); } = 2;

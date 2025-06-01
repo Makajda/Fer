@@ -64,8 +64,8 @@
             <Slider Value="{Binding Settings.Mpole}" Maximum="360" Minimum="0"/>
 
             <!--Sunday-->
-            <Label Text="{Binding Settings.Sunday, StringFormat='sunday {0}'}"/>
-            <Slider Value="{Binding Settings.Sunday}" Maximum="24" Minimum="0"/>
+            <Label Text="{Binding Settings.Day, StringFormat='day UTC {0:N0}'}"/>
+            <Slider Value="{Binding Settings.Day}" Maximum="24" Minimum="0"/>
 
             <!--Season-->
             <Label Text="{Binding Settings.Season, StringFormat='season {0}'}"/>

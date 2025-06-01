@@ -20,6 +20,8 @@ public static class Poles {
         items.Add(new(55, 160, "Kamchatka"));
         items.Add(new(66, 168.8f, "Bering"));
         items.Add(new(-41, -17, -20, 174, 46, 38, "Wellington"));
+        items.Add(new(-31, -57, -11, 115, 51, 32, "Pert"));
+        items.Add(new(-36.848530f, 174.763490f, "Auckland"));
     }
     static void Wiki(List<Place> items, string prefix = "") {
         items.Add(new(70.5f, -96.2f, $"{prefix}1900"));

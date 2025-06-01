@@ -49,10 +49,30 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
 
         float sunra = (sunmin + settings.Season * 1000) * settings.Losca;
         canvas.DrawCircle(x, y, sunra, paintGreen);
-        ron = settings.Sunday * MathF.PI / 12;
+        ron = (settings.Day - 6) * MathF.PI / 12;
         x = x + sunra * MathF.Cos(ron);
         y = y + sunra * MathF.Sin(ron);
         DrawPlace(new(x, y), "sun");
+
+
+        //SKPoint c1 = Coord(mapa.Places.First(p => p.Name == "Lima"));
+        SKPoint c1 = Coord(mapa.Places.First(p => p.Name == "Santiago"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name.StartsWith("Rio")));
+        //SKPoint c1 = Coord(mapa.Places.First(p => p.Name == "Kolkata"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name.StartsWith("Chennai")));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name.StartsWith("Bogot")));
+        //SKPoint c1 = Coord(mapa.Places.First(p => p.Name == "Melbourne"));
+        //SKPoint c1 = Coord(mapa.Places.First(p => p.Name == "Wellington"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name == "Tokyo"));
+        SKPoint c2 = Coord(mapa.Places.First(p => p.Name == "Auckland"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name == "Sydney"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name == "Pert"));
+        //SKPoint c1 = Coord(mapa.Places.First(p => p.Name == "Moscow"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name == "Saint Petersburg"));
+        //SKPoint c2 = Coord(mapa.Places.First(p => p.Name == "London"));
+        canvas.DrawLine(c1, c2, paintGreen);
+        float d = Givend.Dist(c1, c2) / settings.Losca;
+        canvas.DrawText($"{d:N0}", 100, 100, font, paintName);
     }
 
     const float sunmin = 9000;
