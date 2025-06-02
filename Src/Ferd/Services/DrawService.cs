@@ -1,8 +1,11 @@
 ﻿namespace Ferd.Services;
 public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
-    readonly SKFont font = new(SKTypeface.Default, settings.FontSize);
-    readonly SKPaint paintGreen = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = settings.Thick, Color = SKColors.Green };
-    readonly SKPaint paintBlue = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = settings.Thick, Color = SKColors.Blue };
+    const float d90 = 20370f;
+    const float thickline = 2;
+
+    readonly SKFont font = new(SKTypeface.Default, 10);
+    readonly SKPaint paintGreen = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = thickline, Color = SKColors.Green };
+    readonly SKPaint paintBlue = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = thickline, Color = SKColors.Blue };
 
     readonly SKPaint paintPlace = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Fill, Color = SKColors.Red };
     readonly SKPaint paintName = new() { IsAntialias = true, Style = SKPaintStyle.Fill, StrokeWidth = 1 };
@@ -21,14 +24,13 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
     }
 
     public void Draw(SKCanvas canvas) {
-        if (mapa is null) return;//<---------------------------return if long opening
         this.canvas = canvas;
         canvas.Clear(SKColors.White);
         canvas.Scale(settings.Scale);
 
         foreach (var item in mapa.Places) DrawPlace(item);
 
-        canvas.DrawCircle(Coord(new(-90, 0, "D90")), settings.D90 * settings.Losca, paintBlue);
+        canvas.DrawCircle(Coord(new(-90, 0, "D90")), d90 * settings.Losca, paintBlue);
 
         SKPoint c = Coord(mapa.Places.First(p => p.Name == "-90,0"));
         SKPoint a = Coord(mapa.Places.First(p => p.Name == "exp"));
@@ -39,9 +41,9 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
         canvas.DrawCircle(x, y, radius, paintGreen);
         DrawPlace(new(x, y), "mpol");
 
-        float sunra = (sunmin + settings.Season * 1000) * settings.Losca;
+        float sunra = (sunmin + settings.Month * 1000) * settings.Losca;
         canvas.DrawCircle(x, y, sunra, paintGreen);
-        ron = (settings.Day - 6) * MathF.PI / 12;
+        ron = (settings.Hour - 6) * MathF.PI / 12;
         x = x + sunra * MathF.Cos(ron);
         y = y + sunra * MathF.Sin(ron);
         DrawPlace(new(x, y), "sun");
@@ -59,9 +61,10 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
 
     void DrawPlace(Place item) => DrawPlace(Coord(item), item.Name);//$"{item.Name}{item.Latitude:N0}*{item.Longitude:N0}"
     void DrawPlace(SKPoint point, string name) {
-        canvas.DrawCircle(point, settings.Radius, paintPlace);
+        const float Radius = 2;
+        canvas.DrawCircle(point, Radius, paintPlace);
         if (settings.VisibleText)
-            canvas.DrawText($"{name}", point.X + settings.Radius + settings.TextIndent, point.Y + settings.Radius, font, paintName);
+            canvas.DrawText($"{name}", point.X + Radius, point.Y + Radius, font, paintName);
     }
 }
 

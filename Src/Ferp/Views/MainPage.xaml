@@ -23,7 +23,7 @@
         </Style>
     </ContentPage.Resources>
 
-    <Grid ColumnDefinitions="*,Auto" x:Name="grid">
+    <Grid>
         <skia:SKCanvasView x:Name="canvasView" SizeChanged="CanvasView_SizeChanged" PaintSurface="CanvasView_PaintSurface">
             <skia:SKCanvasView.GestureRecognizers>
                 <TapGestureRecognizer Tapped="CanvasView_Tapped"/>
@@ -32,44 +32,32 @@
             </skia:SKCanvasView.GestureRecognizers>
         </skia:SKCanvasView>
 
-        <VerticalStackLayout Spacing="5" HorizontalOptions="End">
-            <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start" WidthRequest="300"/>
-
-            <!--VisibleText-->
-            <Label Text="VisibleText"/>
-            <CheckBox IsChecked="{Binding Settings.VisibleText}"/>
-
-            <!--D00-->
-            <Label Text="{Binding Settings.D00, StringFormat='d00 {0}'}"/>
-            <Slider Value="{Binding Settings.D00}" Maximum="11000" Minimum="10000"/>
-
-            <!--D90-->
-            <Label Text="{Binding Settings.D90, StringFormat='d90 {0}'}"/>
-            <Slider Value="{Binding Settings.D90}" Maximum="21000" Minimum="20000"/>
+        <VerticalStackLayout Spacing="5" HorizontalOptions="Start" WidthRequest="150">
+            <Switch IsToggled="{Binding Settings.VisibleText}" Margin="50,0,0,0"/>
 
             <!--Scale-->
             <Label Text="{Binding Settings.Scale, StringFormat='scale {0}'}"/>
-            <Slider Value="{Binding Settings.Scale}" Maximum="10"/>
+            <Slider Value="{Binding Settings.Scale}" Maximum="5"/>
 
             <!--Losca-->
             <Label Text="{Binding Settings.Losca, StringFormat='losca {0}'}"/>
-            <Slider Value="{Binding Settings.Losca}"/>
+            <Slider Value="{Binding Settings.Losca}" Maximum="0.25"/>
+        </VerticalStackLayout>
 
-            <!--Dice-->
-            <Label Text="{Binding Settings.Dice, StringFormat='dice {0}'}"/>
-            <Slider Value="{Binding Settings.Dice}" Maximum="14000" Minimum="2000"/>
+        <VerticalStackLayout Spacing="5" HorizontalOptions="End" WidthRequest="300">
+            <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start"/>
 
-            <!--MPole-->
-            <Label Text="{Binding Settings.Mpole, StringFormat='mpole {0}'}"/>
+            <!--Year-->
+            <Label Text="{Binding Settings.Mpole, StringFormat='year {0}'}"/>
             <Slider Value="{Binding Settings.Mpole}" Maximum="360" Minimum="0"/>
 
-            <!--Sunday-->
-            <Label Text="{Binding Settings.Day, StringFormat='day UTC {0:N0}'}"/>
-            <Slider Value="{Binding Settings.Day}" Maximum="24" Minimum="0"/>
+            <!--Month-->
+            <Label Text="{Binding Settings.Month, StringFormat='month {0}'}"/>
+            <Slider Value="{Binding Settings.Month}" Maximum="12" Minimum="1"/>
 
-            <!--Season-->
-            <Label Text="{Binding Settings.Season, StringFormat='season {0}'}"/>
-            <Slider Value="{Binding Settings.Season}" Maximum="4" Minimum="0"/>
+            <!--Hour-->
+            <Label Text="{Binding Settings.Hour, StringFormat='hour UTC {0:N0}'}"/>
+            <Slider Value="{Binding Settings.Hour}" Maximum="24" Minimum="0"/>
         </VerticalStackLayout>
     </Grid>
 

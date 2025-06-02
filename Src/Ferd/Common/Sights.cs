@@ -1,6 +1,6 @@
 ﻿namespace Ferd.Common;
-public static class Poles {
-    public static void Add(List<Place> items, string prefix = "") {
+public static class Sights {
+    public static void AddSights(this List<Place> items) {
         Adop(items);
 
         //Wiki(items, "w");
