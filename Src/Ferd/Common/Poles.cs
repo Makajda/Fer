@@ -5,23 +5,25 @@ public static class Poles {
 
         //Wiki(items, "w");
         //ChatGpt(items, "c");
-        //IGRF_VMM(items, "i");
+        //IGRF_VMM(items, "f");
         //NOAA(items, "a");
-        Expeditions(items, "x");
+        //Expeditions(items, "x");
+        //Ices(items, "ice");
     }
     static void Adop(List<Place> items, string prefix = "") {
-        items.Add(new(90, 0, "NPol"));
-        items.Add(new(-90, 0, "Mcenter"));
-        items.Add(new(0, 0, "Eq"));
-        items.Add(new(72.5f, -40.5f, "Greenland"));
-        items.Add(new(21.4f, -158f, "Perl Harbor"));
-        items.Add(new(37.5f, -122.5f, "San Francisco"));
-        items.Add(new(62, -136, "Alaska"));
-        items.Add(new(55, 160, "Kamchatka"));
-        items.Add(new(66, 168.8f, "Bering"));
-        items.Add(new(-41, -17, -20, 174, 46, 38, "Wellington"));
-        items.Add(new(-31, -57, -11, 115, 51, 32, "Pert"));
+        items.Add(new(90, 0, "90,0"));
+        items.Add(new(0, 0, "0,0"));
+        items.Add(new(-90, 0, "-90,0"));
+        items.Add(new(81, 18, -110, -48, "exp"));//x2001
+        items.Add(new(72f, -40f, "Greenland"));
+        items.Add(new(21.5f, -158f, "Hawaii"));
+        items.Add(new(37, 47, -122, 25, "San Francisco"));
+        items.Add(new(61, 13, 0, -149, -53, -37, "Anchorage"));
+        items.Add(new(65, 47, 169, 1, "Diomede"));
         items.Add(new(-36.848530f, 174.763490f, "Auckland"));
+        items.Add(new(-7, -18, -48, 72, 24, 40, "Diego Garcia"));
+        items.Add(new(-54, -15, -36, 45, "South Georgia"));
+        items.Add(new(-49, -21, 70, 13, "Port-aux-Français"));
     }
     static void Wiki(List<Place> items, string prefix = "") {
         items.Add(new(70.5f, -96.2f, $"{prefix}1900"));
@@ -82,6 +84,24 @@ public static class Poles {
         items.Add(new(78, 18, -104, -00, $"{prefix}1994"));
         items.Add(new(81, 18, -110, -48, $"{prefix}2001"));
         items.Add(new(83, 57, -120, -43, $"{prefix}2007"));
+    }
+    static void Ices(List<Place> items, string prefix = "") {
+        items.Add(new(-75, -100f, $"{prefix}Pig-"));
+        items.Add(new(-70, -65, $"{prefix}Apen-"));
+        items.Add(new(-66, 100, $"{prefix}Wilkes+"));
+        items.Add(new(-75, 60, $"{prefix}Maud+"));
+        items.Add(new(-80, -120, $"{prefix}MarieByrd-"));
+        items.Add(new(-70, 160, $"{prefix}Totten-"));
+        items.Add(new(-82, -60, $"{prefix}Kamb+"));
+
+        items.Add(new(75, -160, $"{prefix}Chukchi-"));
+        items.Add(new(75, -150, $"{prefix}Beaufort-"));
+        items.Add(new(80, 90, $"{prefix}Center-"));
+        items.Add(new(75, 50, $"{prefix}Kara-"));
+        items.Add(new(70, 135, $"{prefix}Laptev-"));
+        items.Add(new(75, -90, $"{prefix}Lincoln-"));
+        items.Add(new(80, -60, $"{prefix}GreenlandSea-"));
+        items.Add(new(70, -20, $"{prefix}Barents-"));
     }
     static void Snippet(List<Place> items, string prefix = "") {
         items.Add(new(0f, 0f, $"{prefix}"));
