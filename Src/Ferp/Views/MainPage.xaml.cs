@@ -7,7 +7,7 @@ public partial class MainPage : ContentPage {
         InitializeComponent();
         BindingContext = mainService = new(new Storage(), 1.5f);
     }
-    async void ContentPage_Loaded(object _, EventArgs __) => await mainService.Initialize(canvasView.InvalidateSurface, LoadCities);
+    async void ContentPage_Loaded(object _, EventArgs __) => await mainService.Initialize(canvasView.InvalidateSurface, LoadCities, LoadBitmaps);
     void CanvasView_SizeChanged(object _, EventArgs e) { }//todo:size changed
     void CanvasView_PaintSurface(object _, SKPaintSurfaceEventArgs e) => mainService.DrawService?.Draw(e.Surface.Canvas);
     async void CanvasView_Tapped(object _, TappedEventArgs e) => await Task.CompletedTask;//todo:tapped
@@ -25,9 +25,17 @@ public partial class MainPage : ContentPage {
             string[] parts = line.Split('\t');
             int population = int.Parse(parts[14]);
             if (population < 4_000_000) continue;
-            Place place = new() { Name = parts[1], Latitude = float.Parse(parts[4], CultureInfo.InvariantCulture), Longitude = float.Parse(parts[5], CultureInfo.InvariantCulture), Population = population };
+            Place place = new(float.Parse(parts[4], CultureInfo.InvariantCulture), float.Parse(parts[5], CultureInfo.InvariantCulture), parts[1]) { Population = population };
             s += $"City: {place.Name}, population={place.Population:N0} Latitude: {place.Latitude}, Longitude: {place.Longitude}{Environment.NewLine}";
             mapa.Places.Add(place);
         }
+    }
+
+    static async Task<(SKBitmap, SKBitmap)> LoadBitmaps() {
+        using var streamSun = await FileSystem.OpenAppPackageFileAsync("sun.png");
+        SKBitmap sun = SKBitmap.Decode(streamSun);
+        using var streamVortex = await FileSystem.OpenAppPackageFileAsync("vortex.png");
+        SKBitmap vortex = SKBitmap.Decode(streamVortex);
+        return (sun, vortex);
     }
 }

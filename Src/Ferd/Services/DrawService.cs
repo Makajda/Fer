@@ -1,9 +1,12 @@
 ﻿namespace Ferd.Services;
-public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
+public partial class DrawService(Mapa mapa, SKBitmap sun, SKBitmap vortex, Settings settings) : IDisposable {
     const float d90 = 20370f;
     const float thickline = 2;
 
     readonly SKFont font = new(SKTypeface.Default, 10);
+    readonly SKPaint paintWhite = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Fill, StrokeWidth = thickline, Color = SKColors.White };
+    readonly SKPaint paintTropic = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Fill, StrokeWidth = thickline, Color = SKColor.FromHsv(105, 3, 100) };
+
     readonly SKPaint paintGreen = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = thickline, Color = SKColors.Green };
     readonly SKPaint paintBlue = new() { IsAntialias = true, StrokeCap = SKStrokeCap.Round, Style = SKPaintStyle.Stroke, StrokeWidth = thickline, Color = SKColors.Blue };
 
@@ -16,6 +19,8 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
     public void Dispose() {
         GC.SuppressFinalize(this);
         font.Dispose();
+        paintWhite.Dispose();
+        paintTropic.Dispose();
         paintGreen.Dispose();
         paintBlue.Dispose();
         paintPlace.Dispose();
@@ -28,35 +33,33 @@ public partial class DrawService(Mapa mapa, Settings settings) : IDisposable {
         canvas.Clear(SKColors.White);
         canvas.Scale(settings.Scale);
 
+        SKPoint c = Coord(mapa.Places.First(p => p.Name == "-90,0"));//todo:fix
+        SKPoint a = Coord(mapa.Places.First(p => p.Name == "exp"));//todo:fix
+        SKPoint point = Poci(settings.Mpole * MathF.PI / 180, c, Givend.Dist(a, c));
+        canvas.DrawCircle(point, Dila(-23.4377766f), paintTropic);
+        canvas.DrawCircle(point, Dila(23.4377766f), paintWhite);
+        canvas.DrawCircle(Coord(-90, 0), d90 * settings.Losca, paintBlue);
+        float size = sun.Width * settings.Losca * 10;
+        Bitmap(vortex, point, size);
+        float t1 = 0, t2 = 0;
+        Bitmap(sun, Poci((settings.Hour - 6) * MathF.PI / 12, point, (9 + settings.Month) * 1000 * settings.Losca), size * 1.5f);
         foreach (var item in mapa.Places) DrawPlace(item);
-
-        canvas.DrawCircle(Coord(new(-90, 0, "D90")), d90 * settings.Losca, paintBlue);
-
-        SKPoint c = Coord(mapa.Places.First(p => p.Name == "-90,0"));
-        SKPoint a = Coord(mapa.Places.First(p => p.Name == "exp"));
-        float radius = Givend.Dist(a, c);
-        float ron = settings.Mpole * MathF.PI / 180;
-        float x = c.X + radius * MathF.Cos(ron);
-        float y = c.Y + radius * MathF.Sin(ron);
-        canvas.DrawCircle(x, y, radius, paintGreen);
-        DrawPlace(new(x, y), "mpol");
-
-        float sunra = (sunmin + settings.Month * 1000) * settings.Losca;
-        canvas.DrawCircle(x, y, sunra, paintGreen);
-        ron = (settings.Hour - 6) * MathF.PI / 12;
-        x = x + sunra * MathF.Cos(ron);
-        y = y + sunra * MathF.Sin(ron);
-        DrawPlace(new(x, y), "sun");
     }
 
-    const float sunmin = 9000;
-    readonly SKPoint shift = new(900, 500);
+    SKPoint Poci(float value, SKPoint c, float radius) => new(c.X + radius * MathF.Cos(value), c.Y + radius * MathF.Sin(value));
+    void Bitmap(SKBitmap bitmap, SKPoint point, float size) => canvas.DrawBitmap(bitmap, new SKRect(point.X - size, point.Y - size, point.X + size, point.Y + size));
 
-    SKPoint Coord(Place item) {
+    SKPoint Coord(Place item) => Coord(item.Latitude, item.Longitude);
+    SKPoint Coord(float latitude, float longitude) {
+        SKPoint shift = new(900, 500);
+        float dist = Dila(latitude);
+        float ron = longitude * MathF.PI / 180;
+        return new(shift.X + dist * MathF.Sin(ron), shift.Y + dist * MathF.Cos(ron));
+    }
+
+    float Dila(float latitude) {
         const float lon = 40008.55f / 360;//1 degree meridian, const float lat = 40075.696f / 360;//1 degree equator
-        float p = (90 - item.Latitude) * lon * settings.Losca;
-        float ron = item.Longitude * MathF.PI / 180;
-        return new(shift.X + p * MathF.Sin(ron), shift.Y + p * MathF.Cos(ron));
+        return (90 - latitude) * lon * settings.Losca;
     }
 
     void DrawPlace(Place item) => DrawPlace(Coord(item), item.Name);//$"{item.Name}{item.Latitude:N0}*{item.Longitude:N0}"

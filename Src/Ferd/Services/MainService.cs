@@ -7,11 +7,12 @@ public class MainService : BindableBase, IDisposable {
     }
     public Settings Settings { get; }
     public DrawService DrawService { get; private set; } = default!;
-    public async Task Initialize(Action invalidateSurface, Func<Mapa, Task> loadCities) {
+    public async Task Initialize(Action invalidateSurface, Func<Mapa, Task> loadCities, Func<Task<(SKBitmap, SKBitmap)>> loadBitmaps) {
         redraw = invalidateSurface;
         mapa.Places.AddSights();
         await loadCities(mapa);
-        DrawService = new(mapa, Settings);
+        var (sun, vortex) = await loadBitmaps();
+        DrawService = new(mapa, sun, vortex, Settings);
         redraw();
         Settings.PropertyChanged += DrawPropertyChanged;
     }
