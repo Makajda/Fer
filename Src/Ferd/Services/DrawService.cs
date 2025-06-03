@@ -36,13 +36,13 @@ public partial class DrawService(Mapa mapa, SKBitmap sun, SKBitmap vortex, Setti
         SKPoint c = Coord(mapa.Places.First(p => p.Name == "-90,0"));//todo:fix
         SKPoint a = Coord(mapa.Places.First(p => p.Name == "exp"));//todo:fix
         SKPoint point = Poci(settings.Mpole * MathF.PI / 180, c, Givend.Dist(a, c));
-        canvas.DrawCircle(point, Dila(-23.4377766f), paintTropic);
-        canvas.DrawCircle(point, Dila(23.4377766f), paintWhite);
+        float t1 = Dila(23.4377766f), t2 = Dila(-23.4377766f), t = (t2 - t1) / 6f;
+        canvas.DrawCircle(point, t2, paintTropic);
+        canvas.DrawCircle(point, t1, paintWhite);
         canvas.DrawCircle(Coord(-90, 0), d90 * settings.Losca, paintBlue);
         float size = sun.Width * settings.Losca * 10;
         Bitmap(vortex, point, size);
-        float t1 = 0, t2 = 0;
-        Bitmap(sun, Poci((settings.Hour - 6) * MathF.PI / 12, point, (9 + settings.Month) * 1000 * settings.Losca), size * 1.5f);
+        Bitmap(sun, Poci((settings.Hour - 6) * MathF.PI / 12, point, t1 + t * (settings.Month > 6 ? settings.Month - 6 : 6 - settings.Month)), size * 2f);
         foreach (var item in mapa.Places) DrawPlace(item);
     }
 

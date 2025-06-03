@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
              xmlns:services="clr-namespace:Ferd.Services;assembly=Ferd"
+             xmlns:common="clr-namespace:Ferp.Common;assembly=Ferp"
              x:DataType="services:MainService"
              Loaded="ContentPage_Loaded"
              BackgroundColor="White"
@@ -12,10 +13,8 @@
              >
 
     <ContentPage.Resources>
-        <Style TargetType="ImageButton">
-            <Setter Property="WidthRequest" Value="50"/>
-            <Setter Property="HeightRequest" Value="50"/>
-        </Style>
+        <common:YearConverter x:Key="YearConverter"/>
+        <common:MonthNameConverter x:Key="MonthNameConverter"/>
 
         <Style TargetType="Label">
             <Setter Property="FontSize" Value="Body"/>
@@ -48,15 +47,16 @@
             <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start"/>
 
             <!--Year-->
-            <Label Text="{Binding Settings.Mpole, StringFormat='year {0}'}"/>
+            <Label Text="{Binding Settings.Mpole}"/>
+            <Label Text="{Binding Settings.Mpole, Converter={StaticResource YearConverter}}"/>
             <Slider Value="{Binding Settings.Mpole}" Maximum="360" Minimum="0"/>
 
             <!--Month-->
-            <Label Text="{Binding Settings.Month, StringFormat='month {0}'}"/>
-            <Slider Value="{Binding Settings.Month}" Maximum="12" Minimum="1"/>
+            <Label Text="{Binding Settings.Month, Converter={StaticResource MonthNameConverter}}"/>
+            <Slider Value="{Binding Settings.Month}" Maximum="12" Minimum="0"/>
 
             <!--Hour-->
-            <Label Text="{Binding Settings.Hour, StringFormat='hour UTC {0:N0}'}"/>
+            <Label Text="{Binding Settings.Hour, StringFormat='{0:N0} o`clock'}"/>
             <Slider Value="{Binding Settings.Hour}" Maximum="24" Minimum="0"/>
         </VerticalStackLayout>
     </Grid>
