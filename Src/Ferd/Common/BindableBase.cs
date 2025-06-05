@@ -3,11 +3,11 @@ using System.Runtime.CompilerServices;
 
 namespace Ferd.Common;
 public class BindableBase : INotifyPropertyChanging, INotifyPropertyChanged {
-    public event System.ComponentModel.PropertyChangingEventHandler? PropertyChanging;
+    public event PropertyChangingEventHandler? PropertyChanging;
     public event PropertyChangedEventHandler? PropertyChanged;
     public void RaisePropertyChanged([CallerMemberName] string propertyName = "") => OnPropertyChanged(propertyName);
     protected void OnPropertyChanging(string propertyName) {
-        PropertyChanging?.Invoke(this, new System.ComponentModel.PropertyChangingEventArgs(propertyName));
+        PropertyChanging?.Invoke(this, new PropertyChangingEventArgs(propertyName));
     }
     protected void OnPropertyChanged(string propertyName) {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

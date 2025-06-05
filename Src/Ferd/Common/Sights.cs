@@ -1,5 +1,9 @@
 ﻿namespace Ferd.Common;
 public static class Sights {
+    public const float Tn = 23.4377766f;
+    public const float Ts = -23.4377766f;
+    public static readonly Place A = new(81.3f, -110.8f);//x2001
+    public static readonly Place C = new(-90, 0);
     public static void AddSights(this List<Place> items) {
         Adop(items);
 
@@ -11,19 +15,17 @@ public static class Sights {
         //Ices(items, "ice");
     }
     static void Adop(List<Place> items, string prefix = "") {
-        items.Add(new(90, 0, "90,0"));
-        items.Add(new(0, 0, "0,0"));
-        items.Add(new(-90, 0, "-90,0"));
-        items.Add(new(81, 18, -110, -48, "exp"));//x2001
-        items.Add(new(72f, -40f, "Greenland"));
-        items.Add(new(21.5f, -158f, "Hawaii"));
-        items.Add(new(37, 47, -122, 25, "San Francisco"));
-        items.Add(new(61, 13, 0, -149, -53, -37, "Anchorage"));
-        items.Add(new(65, 47, 169, 1, "Diomede"));
-        items.Add(new(-36.848530f, 174.763490f, "Auckland"));
-        items.Add(new(-7, -18, -48, 72, 24, 40, "Diego Garcia"));
-        items.Add(new(-54, -15, -36, 45, "South Georgia"));
-        items.Add(new(-49, -21, 70, 13, "Port-aux-Français"));
+        items.Add(new(90, 0, "90,0", 0, true));
+        items.Add(new(0, 0, "0,0", 0, true));
+        items.Add(new(-90, 0, "-90,0", 0, true));
+        items.Add(new(72f, -40f, "Greenland", 0, true));
+        items.Add(new(21.5f, -158f, "Hawaii", 0, true));
+        items.Add(new(61, 13, 0, -149, -53, -37, "Anchorage", 0, true));
+        items.Add(new(65, 47, 169, 1, "Diomede", 0, true));
+        items.Add(new(-36.848530f, 174.763490f, "Auckland", 0, true));
+        items.Add(new(-7, -18, -48, 72, 24, 40, "Diego Garcia", 0, true));
+        items.Add(new(-54, -15, -36, 45, "South Georgia", 0, true));
+        items.Add(new(-49, -21, 70, 13, "Port-aux-Français", 0, true));
     }
     static void Wiki(List<Place> items, string prefix = "") {
         items.Add(new(70.5f, -96.2f, $"{prefix}1900"));

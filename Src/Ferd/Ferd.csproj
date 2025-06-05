@@ -14,4 +14,31 @@
 		<PackageReference Include="SkiaSharp" Version="3.116.1" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Compile Update="Common\Resources\Data.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Data.resx</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Common\Resources\Data.resx">
+	    <Generator>ResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Data.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Common\Resources\m500.zip">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </None>
+	  <None Update="Common\Resources\sun.png">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </None>
+	  <None Update="Common\Resources\vortex.png">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </None>
+	</ItemGroup>
+
 </Project>

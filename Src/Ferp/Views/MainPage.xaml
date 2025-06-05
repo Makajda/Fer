@@ -4,6 +4,7 @@
              xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
              xmlns:services="clr-namespace:Ferd.Services;assembly=Ferd"
              xmlns:common="clr-namespace:Ferp.Common;assembly=Ferp"
+             xmlns:commond="clr-namespace:Ferd.Common;assembly=Ferd"
              x:DataType="services:MainService"
              Loaded="ContentPage_Loaded"
              BackgroundColor="White"
@@ -41,15 +42,24 @@
             <!--Losca-->
             <Label Text="{Binding Settings.Losca, StringFormat='losca {0}'}"/>
             <Slider Value="{Binding Settings.Losca}" Maximum="0.25"/>
+
+            <!--Population-->
+            <Label Text="city"/>
+            <Slider Value="{Binding Settings.Population}" Maximum="{x:Static commond:Givend.MaxPopulation}" Minimum="{x:Static commond:Givend.MinPopulation}"/>
         </VerticalStackLayout>
 
-        <VerticalStackLayout Spacing="5" HorizontalOptions="End" WidthRequest="300">
+        <VerticalStackLayout Spacing="5" HorizontalOptions="End" WidthRequest="500">
             <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start"/>
 
             <!--Year-->
-            <Label Text="{Binding Settings.Mpole}"/>
-            <Label Text="{Binding Settings.Mpole, Converter={StaticResource YearConverter}}"/>
-            <Slider Value="{Binding Settings.Mpole}" Maximum="360" Minimum="0"/>
+            <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                <Button Text="-50" Clicked="DecreaseYear_Clicked"/>
+                <Button Text="-1" Clicked="DecreaseYear1_Clicked"/>
+                <Label Text="{Binding Settings.Mpole, Converter={StaticResource YearConverter}}"/>
+                <Button Text="+1" Clicked="IncreaseYear1_Clicked"/>
+                <Button Text="+50" Clicked="IncreaseYear_Clicked"/>
+            </HorizontalStackLayout>
+            <Slider Value="{Binding Settings.Mpole}" Maximum="{x:Static commond:Givend.Era}" Minimum="0"/>
 
             <!--Month-->
             <Label Text="{Binding Settings.Month, Converter={StaticResource MonthNameConverter}}"/>

@@ -1,20 +1,18 @@
 ﻿namespace Ferd.Services;
 public class MainService : BindableBase, IDisposable {
-    readonly Mapa mapa = new();
+    Mapa mapa = default!;
     Action redraw = default!;
     public MainService(IStorage storage, float scaleDefault) {
         Settings = new(storage, scaleDefault);
     }
     public Settings Settings { get; }
     public DrawService DrawService { get; private set; } = default!;
-    public async Task Initialize(Action invalidateSurface, Func<Mapa, Task> loadCities, Func<Task<(SKBitmap, SKBitmap)>> loadBitmaps) {
+    public void Initialize(Action invalidateSurface) {
         redraw = invalidateSurface;
-        mapa.Places.AddSights();
-        await loadCities(mapa);
-        var (sun, vortex) = await loadBitmaps();
-        DrawService = new(mapa, sun, vortex, Settings);
-        redraw();
+        mapa = Resourcer.GetMapa();
+        DrawService = new(mapa, Resourcer.GetBitmap("sun"), Resourcer.GetBitmap("vortex"), Settings);
         Settings.PropertyChanged += DrawPropertyChanged;
+        redraw();
     }
     public void Dispose() {
         GC.SuppressFinalize(this);
