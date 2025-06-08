@@ -13,5 +13,10 @@ public class Givend {
     public static string GetMonthName(float month) => CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(month < 1 ? 12 : (int)MathF.Round(month, 0));
     public static float GetYear(float mpole) => mpole + 2012 - EraShift;
     internal static float Dist(SKPoint p1, SKPoint p2) => MathF.Sqrt(MathF.Pow(p1.X - p2.X, 2) + MathF.Pow(p1.Y - p2.Y, 2));
+
+    // Device density
+    static float deviceDensity = 1f;
+    public static void SetDeviceDensity(double density) => deviceDensity = (float)density;
+    public static float Density(double value) => (float)value * deviceDensity;
 }
 

@@ -1,23 +1,16 @@
 ﻿namespace Ferd.Services;
 public class MainService : BindableBase, IDisposable {
-    Mapa mapa = default!;
-    Action redraw = default!;
+    readonly Mapa mapa;
     public MainService(IStorage storage, float scaleDefault) {
         Settings = new(storage, scaleDefault);
+        mapa = Resourcer.GetMapa();
+        DrawService = new(mapa, Settings, Resourcer.GetBitmap("sun"), Resourcer.GetBitmap("vortex"));
+        DrawService.SetMapaSize();
     }
     public Settings Settings { get; }
     public DrawService DrawService { get; private set; } = default!;
-    public void Initialize(Action invalidateSurface) {
-        redraw = invalidateSurface;
-        mapa = Resourcer.GetMapa();
-        DrawService = new(mapa, Resourcer.GetBitmap("sun"), Resourcer.GetBitmap("vortex"), Settings);
-        Settings.PropertyChanged += DrawPropertyChanged;
-        redraw();
-    }
     public void Dispose() {
         GC.SuppressFinalize(this);
-        Settings.PropertyChanged -= DrawPropertyChanged;
         DrawService.Dispose();
     }
-    void DrawPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => redraw();
 }

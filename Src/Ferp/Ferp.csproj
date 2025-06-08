@@ -69,6 +69,8 @@
 
 	<!-- Windows -->
 	<PropertyGroup Condition="$(TargetFramework.Contains('-windows'))">
+		<DefineConstants>WINEDIT</DefineConstants>
+
 		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
 		<!--winstore-->
 		<WindowsPackageType>None</WindowsPackageType>

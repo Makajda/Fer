@@ -26,20 +26,16 @@
     <Grid>
         <skia:SKCanvasView x:Name="canvasView" SizeChanged="CanvasView_SizeChanged" PaintSurface="CanvasView_PaintSurface">
             <skia:SKCanvasView.GestureRecognizers>
-                <TapGestureRecognizer Tapped="CanvasView_Tapped"/>
                 <PanGestureRecognizer PanUpdated="CanvasView_PanUpdated"/>
                 <PinchGestureRecognizer PinchUpdated="CanvasView_PinchUpdated"/>
             </skia:SKCanvasView.GestureRecognizers>
         </skia:SKCanvasView>
 
-        <VerticalStackLayout Spacing="5" HorizontalOptions="Start" WidthRequest="150">
+        <VerticalStackLayout Spacing="5" HorizontalOptions="Start" VerticalOptions="Start" WidthRequest="150">
             <Switch IsToggled="{Binding Settings.VisibleText}" Margin="50,0,0,0"/>
 
-            <!--Scale-->
-            <Label Text="{Binding Settings.Scale, StringFormat='scale {0}'}"/>
-            <Slider Value="{Binding Settings.Scale}" Maximum="5"/>
-
             <!--Losca-->
+            <Label Text="{Binding Settings.Scale, StringFormat='scale {0}'}"/>
             <Label Text="{Binding Settings.Losca, StringFormat='losca {0}'}"/>
             <Slider Value="{Binding Settings.Losca}" Maximum="0.25"/>
 
@@ -48,16 +44,16 @@
             <Slider Value="{Binding Settings.Population}" Maximum="{x:Static commond:Givend.MaxPopulation}" Minimum="{x:Static commond:Givend.MinPopulation}"/>
         </VerticalStackLayout>
 
-        <VerticalStackLayout Spacing="5" HorizontalOptions="End" WidthRequest="500">
+        <VerticalStackLayout Spacing="5" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="500">
             <Button Text="Close" Clicked="Button_Clicked" VerticalOptions="Start"/>
 
             <!--Year-->
             <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
-                <Button Text="-50" Clicked="DecreaseYear_Clicked"/>
+                <Button Text="-25" Clicked="DecreaseYear_Clicked"/>
                 <Button Text="-1" Clicked="DecreaseYear1_Clicked"/>
                 <Label Text="{Binding Settings.Mpole, Converter={StaticResource YearConverter}}"/>
                 <Button Text="+1" Clicked="IncreaseYear1_Clicked"/>
-                <Button Text="+50" Clicked="IncreaseYear_Clicked"/>
+                <Button Text="+25" Clicked="IncreaseYear_Clicked"/>
             </HorizontalStackLayout>
             <Slider Value="{Binding Settings.Mpole}" Maximum="{x:Static commond:Givend.Era}" Minimum="0"/>
 
