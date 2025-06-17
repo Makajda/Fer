@@ -1,0 +1,76 @@
+﻿@page "/"
+
+@inject Blazored.LocalStorage.ISyncLocalStorageService localStorage
+@inject IJSRuntime JSRuntime
+
+<PageTitle>kedede - fer</PageTitle>
+
+@if (OperatingSystem.IsBrowser() && mainService is not null) {
+    <SKCanvasView @ref=canvasView style="width:100vw;height:100vh" IgnorePixelScaling
+                  @onmousedown=MouseDown @onmousemove=MouseMove @ontouchstart=TouchStart @ontouchmove=TouchMove
+                  OnPaintSurface=@(e=>mainService.DrawService.Draw(e.Surface.Canvas)) />
+}
+else {
+    <PageTitle>Happy Route</PageTitle>
+    <img src="/vortex.png" Style="position: fixed;top: 50%;left: 50%;transform: translate(-50%, -50%);" />
+}
+
+@code {
+    SKCanvasView? canvasView;
+    MainService mainService = default!;
+
+    protected override async Task OnInitializedAsync() {
+        if (OperatingSystem.IsBrowser()) {
+            mainService = new(new Storage(localStorage));
+            await JSRuntime.InvokeVoidAsync("window.registerViewportChangeCallback", DotNetObjectReference.Create(this));
+            var size = await JSRuntime.InvokeAsync<SKSize>("winsize");
+            mainService.DrawService.SetDevice(size.Width, size.Height);
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender) {
+        if (firstRender && canvasView is not null)
+            mainService.Settings.Redraw = canvasView.Invalidate;
+    }
+
+    public void Dispose() => mainService?.Dispose();
+
+    [JSInvokable] public void OnResize(int width, int height) => mainService.DrawService.SetDevice(width, height);
+
+    //moving
+    bool moving = false;
+    SKPoint movePoint = new();
+    void MouseDown(MouseEventArgs e) {
+        movePoint.X = (float)e.ClientX;
+        movePoint.Y = (float)e.ClientY;
+        mainService.DrawService.PanUpdatedStarted();
+    }
+    void MouseMove(MouseEventArgs e) {
+        if (e.Buttons > 0 && mainService.DrawService.PanUpdatedRunning((float)e.ClientX - movePoint.X, (float)e.ClientY - movePoint.Y)) {
+            canvasView?.Invalidate();
+            moving = true;
+        }
+    }
+
+    void TouchStart(TouchEventArgs e) {
+        movePoint.X = (float)e.Touches[0].ClientX;
+        movePoint.Y = (float)e.Touches[0].ClientY;
+        if (e.Touches.Length > 1)
+            mainService.DrawService.PinchUpdatedStarted();
+        else
+            mainService.DrawService.PanUpdatedStarted();
+    }
+
+    void TouchMove(TouchEventArgs e) {
+        if (e.Touches.Length > 1) {
+            var diffX = e.Touches[0].ClientX - e.Touches[1].ClientX;
+            var diffY = e.Touches[0].ClientY - e.Touches[1].ClientY;
+            moving = mainService.DrawService.PinchUpdatedRunning((float)Math.Sqrt(diffX * diffX + diffY * diffY));
+        }
+        else
+            moving = mainService.DrawService.PanUpdatedRunning((float)e.Touches[0].ClientX - movePoint.X, (float)e.Touches[0].ClientY - movePoint.Y);
+
+        if (moving)
+            canvasView?.Invalidate();
+    }
+}

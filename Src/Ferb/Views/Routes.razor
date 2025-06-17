@@ -1,0 +1,14 @@
+﻿@using Ferb.Views
+
+<ErrorBoundary>
+    <ChildContent>
+        <Router AppAssembly="typeof(Program).Assembly">
+            <Found Context="routeData">
+                <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+            </Found>
+        </Router>
+    </ChildContent>
+    <ErrorContent>
+        <p>@context.ToString()</p>
+    </ErrorContent>
+</ErrorBoundary>

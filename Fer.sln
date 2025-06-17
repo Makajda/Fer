@@ -7,6 +7,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ferp", "Src\Ferp\Ferp.cspro
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ferd", "Src\Ferd\Ferd.csproj", "{C8BFFACC-C51C-4948-ADBD-6685F118DDFA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fera", "Src\Fera\Fera.csproj", "{A337CFF5-5A5E-4CA0-A28D-F856EAA4A425}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ferb", "Src\Ferb\Ferb.csproj", "{C8F0A5E8-54AA-477E-BCD9-09576721D86A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +25,14 @@ Global
 		{C8BFFACC-C51C-4948-ADBD-6685F118DDFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C8BFFACC-C51C-4948-ADBD-6685F118DDFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C8BFFACC-C51C-4948-ADBD-6685F118DDFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A337CFF5-5A5E-4CA0-A28D-F856EAA4A425}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A337CFF5-5A5E-4CA0-A28D-F856EAA4A425}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A337CFF5-5A5E-4CA0-A28D-F856EAA4A425}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A337CFF5-5A5E-4CA0-A28D-F856EAA4A425}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8F0A5E8-54AA-477E-BCD9-09576721D86A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8F0A5E8-54AA-477E-BCD9-09576721D86A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8F0A5E8-54AA-477E-BCD9-09576721D86A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8F0A5E8-54AA-477E-BCD9-09576721D86A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

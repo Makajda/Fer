@@ -7,11 +7,11 @@ public partial class MainPage : ContentPage, IDisposable {
         Givend.SetDeviceDensity(DeviceDisplay.MainDisplayInfo.Density);
         DeviceDisplay.MainDisplayInfoChanged += (_, e) => Givend.SetDeviceDensity(DeviceDisplay.MainDisplayInfo.Density);
 
-        BindingContext = mainService = new(new Storage(), 1f);
+        BindingContext = mainService = new(new Storage());
         //Saver.ReloadMapa();
     }
     public void Dispose() { GC.SuppressFinalize(this); mainService.Dispose(); }
-    void ContentPage_Loaded(object _, EventArgs __) => mainService.Settings.Initialize(canvasView.InvalidateSurface, mainService.DrawService.SetMapaSize);
+    void ContentPage_Loaded(object _, EventArgs __) => mainService.Settings.Redraw = canvasView.InvalidateSurface;
     void CanvasView_SizeChanged(object _, EventArgs __) => mainService.DrawService.SetDevice(Givend.Density(canvasView.Width), Givend.Density(canvasView.Height));
     void CanvasView_PaintSurface(object _, SKPaintSurfaceEventArgs e) => mainService.DrawService.Draw(e.Surface.Canvas);
     void CanvasView_PanUpdated(object _, PanUpdatedEventArgs e) {
