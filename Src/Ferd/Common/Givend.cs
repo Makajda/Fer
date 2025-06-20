@@ -2,16 +2,20 @@
 
 namespace Ferd.Common;
 public class Givend {
-    //double for slider
+    //double for slider maui
     public const double MinPopulation = 500_000;
     public const double MaxPopulation = 5_000_000;
+
+    public const double MinLosca = 1;
+    public const double MaxLosca = 30;
+    public const float ScaleLosca = 500f;
 
     public const double Era = 12_000;
     public const float Era180 = (float)Era / 2f;
     public const float EraShift = 9000;
 
     public static string GetMonthName(float month) => CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(month < 1 ? 12 : (int)MathF.Round(month, 0));
-    public static float GetYear(float mpole) => mpole + 2012 - EraShift;
+    public static float GetYear(float year) => year + 2012 - EraShift;
     internal static float Dist(SKPoint p1, SKPoint p2) => MathF.Sqrt(MathF.Pow(p1.X - p2.X, 2) + MathF.Pow(p1.Y - p2.Y, 2));
 
     // Device density

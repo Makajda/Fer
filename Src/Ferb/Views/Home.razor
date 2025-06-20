@@ -3,21 +3,58 @@
 @inject Blazored.LocalStorage.ISyncLocalStorageService localStorage
 @inject IJSRuntime JSRuntime
 
+<style>
+    body {
+        overflow: hidden;
+    }
+</style>
+
 <PageTitle>kedede - fer</PageTitle>
 
 @if (OperatingSystem.IsBrowser() && mainService is not null) {
-    <SKCanvasView @ref=canvasView style="width:100vw;height:100vh" IgnorePixelScaling
-                  @onmousedown=MouseDown @onmousemove=MouseMove @ontouchstart=TouchStart @ontouchmove=TouchMove
-                  OnPaintSurface=@(e=>mainService.DrawService.Draw(e.Surface.Canvas)) />
+    <div style="display:grid">
+        <SKCanvasView @ref=canvasView style="width:100vw;height:100vh;grid-area:1/1" IgnorePixelScaling
+                      @onmousedown=MouseDown @onmousemove=MouseMove @ontouchstart=TouchStart @ontouchmove=TouchMove
+                      OnPaintSurface=@(e=>mainService.DrawService.Draw(e.Surface.Canvas)) />
+
+        @* year *@
+        <button @onclick=@(n => mainService.Settings.Year -= 25) style=@($"{styye}250px;")>-25</button>
+        <button @onclick=@(n => mainService.Settings.Year -= 1) style=@($"{styye}200px;")>-1</button>
+        <span style=@($"{styye}150px;display:flex;justify-content:center;align-items:center;")>@Givend.GetYear(mainService.Settings.Year)</span>
+        <button @onclick=@(n => mainService.Settings.Year += 1) style=@($"{styye}100px;")>1</button>
+        <button @onclick=@(n => mainService.Settings.Year += 25) style=@($"{styye}50px;")>25</button>
+        <input type="range" min="0" max=@Givend.Era @bind:event="oninput" @bind=@mainService.Settings.Year style=@($"{styma}100px")>
+
+        @* month *@
+        <span style=@($"{styce}140px")>@Givend.GetMonthName(mainService.Settings.Month)</span>
+        <input type="range" min="0" max="12" @bind:event="oninput" @bind=@mainService.Settings.Month style=@($"{styma}170px")>
+
+        @* hour *@
+        <span style=@($"{styce}210px")>@mainService.Settings.Hour</span>
+        <input type="range" min="0" max="24" @bind:event="oninput" @bind=@mainService.Settings.Hour style=@($"{styma}240px")>
+
+        @* city *@
+        <label style=@($"{styce}280px")>cities</label>
+        <input type="checkbox" @bind:event="oninput" @bind=@mainService.Settings.VisibleText style=@($"{styce}285px;width:30px;height:30px")>
+        <input type="range" min=@Givend.MinPopulation max=@Givend.MaxPopulation @bind:event="oninput" @bind=@mainService.Settings.Population style=@($"{styma}310px")>
+
+        @* losca *@
+        <span style=@($"{styce}350px")>@(mainService.Settings.Losca)</span>
+        <input type="range" min=@Givend.MinLosca max=@Givend.MaxLosca @bind:event="oninput" @bind=@mainService.Settings.Losca style=@($"{styma}380px")>
+    </div>
 }
 else {
     <PageTitle>Happy Route</PageTitle>
-    <img src="/vortex.png" Style="position: fixed;top: 50%;left: 50%;transform: translate(-50%, -50%);" />
+    <img src="/vortex.png" Style="position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);" />
 }
 
 @code {
     SKCanvasView? canvasView;
     MainService mainService = default!;
+
+    const string styma = "grid-area:1/1;opacity:0.5;width:300px;height:50px;margin-left:auto;margin-right:20px;margin-top:";
+    const string styye = $"{styma}50px;width:50px;margin-right:";
+    const string styce = $"display:flex;justify-content:center;align-items:center;{styma}";
 
     protected override async Task OnInitializedAsync() {
         if (OperatingSystem.IsBrowser()) {

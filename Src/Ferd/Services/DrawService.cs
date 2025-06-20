@@ -19,14 +19,14 @@ public partial class DrawService(Mapa mapa, Settings settings, SKBitmap sun, SKB
         canvas.Scale(settings.Scale);
 
         SKPoint c = Coord(Sights.C) - clip.Location;
-        SKPoint point = Poci(settings.Mpole * MathF.PI / Givend.Era180, c, Givend.Dist(Coord(Sights.A) - clip.Location, c));
+        SKPoint point = Poci(settings.Year * MathF.PI / Givend.Era180, c, Givend.Dist(Coord(Sights.A) - clip.Location, c));
         float tn = Dila(Sights.Tn), ts = Dila(Sights.Ts), t = (ts - tn) / 6f;
         paint.Style = SKPaintStyle.Fill; paint.Color = SKColor.FromHsl(120, 100, 95); canvas.DrawCircle(point, ts, paint);
         paint.Color = SKColors.White; canvas.DrawCircle(point, tn, paint);
-        paint.Style = SKPaintStyle.Stroke; paint.Color = SKColors.Blue; canvas.DrawCircle(Coord(Sights.C) - clip.Location, d90 * settings.Losca, paint);
-        float size = sun.Width * settings.Losca * 10;
+        paint.Style = SKPaintStyle.Stroke; paint.Color = SKColors.Blue; canvas.DrawCircle(Coord(Sights.C) - clip.Location, d90 * settings.Losca / Givend.ScaleLosca, paint);
+        float size = sun.Width * settings.Losca * 10f / Givend.ScaleLosca;
         Bitmap(vortex, point, size);
-        Bitmap(sun, Poci((settings.Hour - 6) * MathF.PI / 12, point, tn + t * (settings.Month > 6 ? settings.Month - 6 : 6 - settings.Month)), size * 2f);
+        Bitmap(sun, Poci((settings.Hour - 6f) * MathF.PI / 12f, point, tn + t * (settings.Month > 6 ? settings.Month - 6f : 6f - settings.Month)), size * 2f);
         paint.Style = SKPaintStyle.Fill;
         foreach (var item in mapa.Places.Where(n => n.Population >= settings.Population || n.IsAdop)) DrawPlace(item);
 

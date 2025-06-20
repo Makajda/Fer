@@ -35,7 +35,7 @@ public partial class DrawService {
     }
     float Dila(float latitude) {
         const float lon = 40008.55f / 360;//1 degree meridian, const float lat = 40075.696f / 360;//1 degree equator
-        return (90 - latitude) * lon * settings.Losca;
+        return (90 - latitude) * lon * settings.Losca / Givend.ScaleLosca;
     }
     void SetClip(bool center = true, float k = 0) {
         float w = device.Width / settings.Scale;

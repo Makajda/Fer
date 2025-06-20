@@ -4,8 +4,8 @@ namespace Ferp.Common;
 //YearConverter
 internal class YearConverter : IValueConverter {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) {
-        if (value is float mpole)
-            return Givend.GetYear(mpole);
+        if (value is float year)
+            return Givend.GetYear(year);
 
         return null;
     }

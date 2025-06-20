@@ -29,10 +29,10 @@ public partial class MainPage : ContentPage, IDisposable {
 
     void Button_Clicked(object sender, EventArgs e) => App.Current?.Quit();
 
-    void DecreaseYear_Clicked(object _, EventArgs __) => mainService.Settings.Mpole -= 25;
-    void DecreaseYear1_Clicked(object _, EventArgs __) => mainService.Settings.Mpole -= 1;
-    void IncreaseYear1_Clicked(object _, EventArgs __) => mainService.Settings.Mpole += 1;
-    void IncreaseYear_Clicked(object _, EventArgs __) => mainService.Settings.Mpole += 25;
+    void DecreaseYear_Clicked(object _, EventArgs __) => mainService.Settings.Year -= 25;
+    void DecreaseYear1_Clicked(object _, EventArgs __) => mainService.Settings.Year -= 1;
+    void IncreaseYear1_Clicked(object _, EventArgs __) => mainService.Settings.Year += 1;
+    void IncreaseYear_Clicked(object _, EventArgs __) => mainService.Settings.Year += 25;
 
 #if WINDOWS
     protected override void OnHandlerChanged() {

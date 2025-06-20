@@ -4,8 +4,8 @@ public class Settings : BindableBase {
     public Settings(IStorage storage) {
         this.storage = storage;
         Scale = storage.Get(nameof(Scale), 1);
-        Losca = storage.Get(nameof(Losca), 0.04f);
-        Mpole = storage.Get(nameof(Mpole), Givend.EraShift);
+        Losca = storage.Get(nameof(Losca), 15f);
+        Year = storage.Get(nameof(Year), Givend.EraShift);
         Hour = storage.Get(nameof(Hour), 0f);
         Month = storage.Get(nameof(Month), 3f);
 
@@ -16,7 +16,7 @@ public class Settings : BindableBase {
     public float Scale { get => field; set => Setp(ref field, value, () => storage.Set(nameof(Scale), value)); }
     public float Losca { get => field; set => Setp(ref field, value, () => { Resize?.Invoke(); SaveAndRedraw(nameof(Losca), value); }); }
 
-    public float Mpole { get => field; set => Setp(ref field, value, () => SaveAndRedraw(nameof(Mpole), value)); }
+    public float Year { get => field; set => Setp(ref field, value, () => SaveAndRedraw(nameof(Year), value)); }
     public float Hour { get => field; set => Setp(ref field, value, () => SaveAndRedraw(nameof(Hour), value)); }
     public float Month { get => field; set => Setp(ref field, value, () => SaveAndRedraw(nameof(Month), value)); }
 
