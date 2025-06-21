@@ -42,7 +42,11 @@
         <span style=@($"{styce}350px")>@(mainService.Settings.Losca)</span>
         <input type="range" min=@Givend.MinLosca max=@Givend.MaxLosca @bind:event="oninput" @bind=@mainService.Settings.Losca style=@($"{styma}380px")>
 
-        <a href="https://www.kedede.com" style=@($"{styma}480px;width:50px")><img src="/har.png" style="width:50px" /></a>
+        <!-- Yandex.RTB R-A-15971649-1 -->
+        <div id="yandex_rtb_R-A-15971649-1" style=@($"{styma}480px;height:300px")></div>
+        <script>window.yaContextCb.push(() => Ya.Context.AdvManager.render({"blockId": "R-A-15971649-1", "renderTo": "yandex_rtb_R-A-15971649-1"}))</script>
+
+        <a href="https://www.kedede.com" style=@($"{styma}800px;width:50px")><img src="/har.png" style="width:50px" /></a>
     </div>
 }
 else {
