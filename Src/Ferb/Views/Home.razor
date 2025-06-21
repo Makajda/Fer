@@ -42,12 +42,13 @@
         <span style=@($"{styce}350px")>@(mainService.Settings.Losca)</span>
         <input type="range" min=@Givend.MinLosca max=@Givend.MaxLosca @bind:event="oninput" @bind=@mainService.Settings.Losca style=@($"{styma}380px")>
 
-        <a href="www.kedede.com" style=@($"{styma}480px;width:50px")><img src="/har.png" style="width:50px" /></a>
+        <a href="https://www.kedede.com" style=@($"{styma}480px;width:50px")><img src="/har.png" style="width:50px" /></a>
     </div>
 }
 else {
     <PageTitle>Happy Route</PageTitle>
     <img src="/vortex.png" style="position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);" />
+    <h3 style="position:fixed;top:60%;left:50%;transform:translate(-50%, -50%);">wait</h3>
 }
 
 @code {
