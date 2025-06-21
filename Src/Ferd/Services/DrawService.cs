@@ -23,8 +23,8 @@ public partial class DrawService(Mapa mapa, Settings settings, SKBitmap sun, SKB
         float tn = Dila(Sights.Tn), ts = Dila(Sights.Ts), t = (ts - tn) / 6f;
         paint.Style = SKPaintStyle.Fill; paint.Color = SKColor.FromHsl(120, 100, 95); canvas.DrawCircle(point, ts, paint);
         paint.Color = SKColors.White; canvas.DrawCircle(point, tn, paint);
-        paint.Style = SKPaintStyle.Stroke; paint.Color = SKColors.Blue; canvas.DrawCircle(Coord(Sights.C) - clip.Location, d90 * settings.Losca / Givend.ScaleLosca, paint);
-        float size = sun.Width * settings.Losca * 10f / Givend.ScaleLosca;
+        paint.Style = SKPaintStyle.Stroke; paint.Color = SKColors.Blue; canvas.DrawCircle(Coord(Sights.C) - clip.Location, d90 * settings.Losca / Givend.CoLosca, paint);
+        float size = sun.Width * settings.Losca * 10f / Givend.CoLosca;
         Bitmap(vortex, point, size);
         Bitmap(sun, Poci((settings.Hour - 6f) * MathF.PI / 12f, point, tn + t * (settings.Month > 6 ? settings.Month - 6f : 6f - settings.Month)), size * 2f);
         paint.Style = SKPaintStyle.Fill;

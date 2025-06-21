@@ -6,9 +6,9 @@ public class Givend {
     public const double MinPopulation = 500_000;
     public const double MaxPopulation = 5_000_000;
 
-    public const double MinLosca = 1;
-    public const double MaxLosca = 30;
-    public const float ScaleLosca = 500f;
+    public const double MinLosca = 5;
+    public const double MaxLosca = 50;
+    public const float CoLosca = 500f;
 
     public const double Era = 12_000;
     public const float Era180 = (float)Era / 2f;

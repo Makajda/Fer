@@ -41,18 +41,20 @@
         @* losca *@
         <span style=@($"{styce}350px")>@(mainService.Settings.Losca)</span>
         <input type="range" min=@Givend.MinLosca max=@Givend.MaxLosca @bind:event="oninput" @bind=@mainService.Settings.Losca style=@($"{styma}380px")>
+
+        <a href="www.kedede.com" style=@($"{styma}480px;width:50px")><img src="/har.png" style="width:50px" /></a>
     </div>
 }
 else {
     <PageTitle>Happy Route</PageTitle>
-    <img src="/vortex.png" Style="position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);" />
+    <img src="/vortex.png" style="position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);" />
 }
 
 @code {
     SKCanvasView? canvasView;
     MainService mainService = default!;
 
-    const string styma = "grid-area:1/1;opacity:0.5;width:300px;height:50px;margin-left:auto;margin-right:20px;margin-top:";
+    const string styma = "grid-area:1/1;opacity:0.7;width:300px;height:50px;margin-left:auto;margin-right:20px;margin-top:";
     const string styye = $"{styma}50px;width:50px;margin-right:";
     const string styce = $"display:flex;justify-content:center;align-items:center;{styma}";
 
