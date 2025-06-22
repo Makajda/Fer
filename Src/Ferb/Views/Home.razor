@@ -30,7 +30,7 @@
         <input type="range" min="0" max="12" @bind:event="oninput" @bind=@mainService.Settings.Month style=@($"{styma}170px")>
 
         @* hour *@
-        <span style=@($"{styce}210px")>@mainService.Settings.Hour</span>
+        <span style=@($"{styce}210px")>@($"{mainService.Settings.Hour} o`clock")</span>
         <input type="range" min="0" max="24" @bind:event="oninput" @bind=@mainService.Settings.Hour style=@($"{styma}240px")>
 
         @* city *@
