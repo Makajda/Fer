@@ -11,15 +11,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <None Include="wwwroot\har.png">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Include="wwwroot\vortex.png">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	</ItemGroup>
-
-	<ItemGroup>
 		<SupportedPlatform Include="browser" />
 		<ProjectReference Include="..\Ferd\Ferd.csproj" />
 		<PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
