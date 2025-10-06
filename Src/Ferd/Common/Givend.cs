@@ -10,9 +10,10 @@ public class Givend {
     public const double MaxLosca = 50;
     public const float CoLosca = 500f;
 
-    public const double Era = 12_000;
+    //public const double Era = 12_000;
+    public const double Era = 3_600;
+    public const float EraShift = (float)Era * 3f / 4f;
     public const float Era180 = (float)Era / 2f;
-    public const float EraShift = 9000;
 
     public static string GetMonthName(float month) => CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(month < 1 ? 12 : (int)MathF.Round(month, 0));
     public static float GetYear(float year) => year + 2012 - EraShift;
