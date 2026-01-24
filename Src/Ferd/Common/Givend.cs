@@ -11,7 +11,9 @@ public class Givend {
     public const float CoLosca = 500f;
 
     //public const double Era = 12_000;
-    public const double Era = 3_600;
+    public const double Era = 9_000;
+    //public const double Era = 7_200;
+    //public const double Era = 3_600;
     public const float EraShift = (float)Era * 3f / 4f;
     public const float Era180 = (float)Era / 2f;
 

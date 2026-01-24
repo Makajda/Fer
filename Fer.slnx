@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Src/Fera/Fera.csproj" />
+  <Project Path="Src/Ferb/Ferb.csproj" />
+  <Project Path="Src/Ferd/Ferd.csproj" />
+  <Project Path="Src/Ferp/Ferp.csproj" />
+</Solution>
