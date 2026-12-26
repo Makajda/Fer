@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+    <PropertyGroup>
+        <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+        <StaticWebAssetSpaFallbackEnabled>true</StaticWebAssetSpaFallbackEnabled>
+        <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
+
+        <!-- Принудительно включаем линковку нативного C++ кода (SkiaSharp) -->
+        <WasmBuildNative>true</WasmBuildNative>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <None Include="wwwroot\m500.zip">
+        <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+      </None>
+      <None Include="wwwroot\sun.png">
+        <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+      </None>
+      <None Include="wwwroot\vortex.png">
+        <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        
+        <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
+        
+        <PackageReference Include="Blazored.LocalStorage" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Gateway" PrivateAssets="all" />
+        <PackageReference Include="SkiaSharp" />
+        <PackageReference Include="SkiaSharp.Views.Blazor" />
+    </ItemGroup>
+
+</Project>

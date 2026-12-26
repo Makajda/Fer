@@ -1,6 +1,12 @@
 <Solution>
-  <Project Path="Src/Fera/Fera.csproj" />
-  <Project Path="Src/Ferb/Ferb.csproj" />
-  <Project Path="Src/Ferd/Ferd.csproj" />
-  <Project Path="Src/Ferp/Ferp.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".github/workflows/main.yml" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Fer/Fer.csproj" />
 </Solution>

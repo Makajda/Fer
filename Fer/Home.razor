@@ -1,0 +1,119 @@
+﻿@page "/"
+
+@inject Blazored.LocalStorage.ISyncLocalStorageService localStorage
+@inject IJSRuntime JSRuntime
+
+@inject HttpClient httpClient
+@inject Settings settings
+@inject MapaService mapaService
+
+<PageTitle>kedede - fer</PageTitle>
+
+<div style="display:grid">
+    <SKCanvasView @ref=canvasView style="width:100vw;height:100vh;grid-area:1/1" IgnorePixelScaling
+                  @onmousedown=MouseDown @onmousemove=MouseMove @ontouchstart=TouchStart @ontouchmove=TouchMove
+                  OnPaintSurface=@OnPaintSurface />
+
+    @* year *@
+    <button @onclick=@(n => settings.Year -= 25) style=@($"{styye}250px;")>-25</button>
+    <button @onclick=@(n => settings.Year -= 1) style=@($"{styye}200px;")>-1</button>
+    <span style=@($"{styye}150px;display:flex;justify-content:center;align-items:center;")>@Givend.GetYear(settings.Year)</span>
+    <button @onclick=@(n => settings.Year += 1) style=@($"{styye}100px;")>1</button>
+    <button @onclick=@(n => settings.Year += 25) style=@($"{styye}50px;")>25</button>
+    <input type="range" min="0" max=@Givend.Era @bind:event="oninput" @bind=@settings.Year style=@($"{styma}100px")>
+
+    @* month *@
+    <span style=@($"{styce}140px")>@Givend.GetMonthName(settings.Month)</span>
+    <input type="range" min="0" max="12" @bind:event="oninput" @bind=@settings.Month style=@($"{styma}170px")>
+
+    @* hour *@
+    <span style=@($"{styce}210px")>@($"{settings.Hour} o`clock")</span>
+    <input type="range" min="0" max="24" @bind:event="oninput" @bind=@settings.Hour style=@($"{styma}240px")>
+
+    @* city *@
+    <label style=@($"{styce}280px")>cities</label>
+    <input type="checkbox" @bind:event="oninput" @bind=@settings.VisibleText style=@($"{styce}285px;width:30px;height:30px")>
+    <input type="range" min=@Givend.MinPopulation max=@Givend.MaxPopulation @bind:event="oninput" @bind=@settings.Population style=@($"{styma}310px")>
+
+    @* losca *@
+    <span style=@($"{styce}350px")>@(settings.Losca)</span>
+    <input type="range" min=@Givend.MinLosca max=@Givend.MaxLosca @bind:event="oninput" @bind=@settings.Losca style=@($"{styma}380px")>
+</div>
+
+@code {
+    SKCanvasView canvasView;
+    DrawService drawService;
+
+    const string styma = "grid-area:1/1;opacity:0.7;width:300px;height:50px;margin-left:auto;margin-right:20px;margin-top:";
+    const string styye = $"{styma}50px;width:50px;margin-right:";
+    const string styce = $"display:flex;justify-content:center;align-items:center;{styma}";
+
+    protected override async Task OnInitializedAsync() {
+        Mapa mapa = await mapaService.GetMapa();
+        byte[] sunBytes = await httpClient.GetByteArrayAsync("sun.png");
+        byte[] vortexBytes = await httpClient.GetByteArrayAsync("vortex.png");
+        drawService = new(mapa, settings, SKBitmap.Decode(sunBytes), SKBitmap.Decode(vortexBytes));
+        settings.Resize = drawService.SetMapaSize;
+        drawService.SetMapaSize();
+        try {
+            await JSRuntime.InvokeVoidAsync("window.registerViewportChangeCallback", DotNetObjectReference.Create(this));
+            var size = await JSRuntime.InvokeAsync<SKSize>("winsize");
+            drawService.SetDevice(size.Width, size.Height);
+        }
+        catch(Exception) {
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender) {
+        if (firstRender && canvasView is not null)
+            settings.Redraw = canvasView.Invalidate;
+    }
+
+    public void Dispose() => drawService.Dispose();
+
+    void OnPaintSurface(SKPaintSurfaceEventArgs e) {
+        if (drawService is null || e.Surface?.Canvas is null)
+            return;
+
+        drawService.Draw(e.Surface.Canvas);
+    }
+
+    [JSInvokable] public void OnResize(int width, int height) => drawService.SetDevice(width, height);
+
+    //moving
+    bool moving = false;
+    SKPoint movePoint = new();
+    void MouseDown(MouseEventArgs e) {
+        movePoint.X = (float)e.ClientX;
+        movePoint.Y = (float)e.ClientY;
+        drawService.PanUpdatedStarted();
+    }
+    void MouseMove(MouseEventArgs e) {
+        if (e.Buttons > 0 && drawService.PanUpdatedRunning((float)e.ClientX - movePoint.X, (float)e.ClientY - movePoint.Y)) {
+            canvasView?.Invalidate();
+            moving = true;
+        }
+    }
+
+    void TouchStart(TouchEventArgs e) {
+        movePoint.X = (float)e.Touches[0].ClientX;
+        movePoint.Y = (float)e.Touches[0].ClientY;
+        if (e.Touches.Length > 1)
+            drawService.PinchUpdatedStarted();
+        else
+            drawService.PanUpdatedStarted();
+    }
+
+    void TouchMove(TouchEventArgs e) {
+        if (e.Touches.Length > 1) {
+            var diffX = e.Touches[0].ClientX - e.Touches[1].ClientX;
+            var diffY = e.Touches[0].ClientY - e.Touches[1].ClientY;
+            moving = drawService.PinchUpdatedRunning((float)Math.Sqrt(diffX * diffX + diffY * diffY));
+        }
+        else
+            moving = drawService.PanUpdatedRunning((float)e.Touches[0].ClientX - movePoint.X, (float)e.Touches[0].ClientY - movePoint.Y);
+
+        if (moving)
+            canvasView?.Invalidate();
+    }
+}

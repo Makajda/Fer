@@ -1,0 +1,23 @@
+﻿@inherits LayoutComponentBase
+
+<ErrorBoundary @ref="errorBoundary">
+    <ChildContent>
+        @Body
+    </ChildContent>
+    <ErrorContent Context="ex">
+        <div class="alert alert-danger">
+            <h4>Error</h4>
+            <button class="btn btn-primary" @onclick="() => errorBoundary?.Recover()">
+                Try again
+            </button>
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    ErrorBoundary errorBoundary;
+
+    protected override void OnParametersSet() {
+        errorBoundary?.Recover();
+    }
+}

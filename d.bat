@@ -1,5 +1,5 @@
-del /s /q bin
+del /s /q artefacts
 dotnet restore
-cd src\harp
+cd src\qerp
 dotnet restore
 pause

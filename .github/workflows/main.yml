@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+# Права, необходимые для современного деплоя через GitHub Pages API
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Предотвращает наложение параллельных деплоев
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      # Опционально: раскомментируйте, если включите <RunAOTCompilation>true</RunAOTCompilation>
+      # - name: Install wasm-tools workload
+      #   run: dotnet workload install wasm-tools
+
+      - name: Publish Blazor WebAssembly
+        run: dotnet publish Fer/Fer.csproj -c Release -o release --nologo
+
+      - name: Update base-tag and service-worker base for GitHub Pages
+        run: |
+          sed -i 's/<base href="\/" \/>/<base href="\/Fer\/" \/>/g' release/wwwroot/index.html
+          sed -i 's/const base = "\/";/const base = "\/Fer\/";/g' release/wwwroot/service-worker.js
+
+      - name: Create 404.html for SPA routing
+        run: cp release/wwwroot/index.html release/wwwroot/404.html
+
+      - name: Add .nojekyll file
+        run: touch release/wwwroot/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: release/wwwroot
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
