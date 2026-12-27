@@ -3,9 +3,8 @@
 @inject Blazored.LocalStorage.ISyncLocalStorageService localStorage
 @inject IJSRuntime JSRuntime
 
-@inject HttpClient httpClient
 @inject Settings settings
-@inject MapaService mapaService
+@inject Loader loader
 
 <PageTitle>kedede - fer</PageTitle>
 
@@ -49,19 +48,17 @@
     const string styce = $"display:flex;justify-content:center;align-items:center;{styma}";
 
     protected override async Task OnInitializedAsync() {
-        Mapa mapa = await mapaService.GetMapa();
-        byte[] sunBytes = await httpClient.GetByteArrayAsync("sun.png");
-        byte[] vortexBytes = await httpClient.GetByteArrayAsync("vortex.png");
-        drawService = new(mapa, settings, SKBitmap.Decode(sunBytes), SKBitmap.Decode(vortexBytes));
+        Mapa mapa = await loader.GetMapa();
+        SKBitmap sun = await loader.GetBitmap("sun.png");
+        SKBitmap vortex = await loader.GetBitmap("vortex.png");
+        drawService = new(mapa, settings, sun, vortex);
         settings.Resize = drawService.SetMapaSize;
         drawService.SetMapaSize();
-        try {
-            await JSRuntime.InvokeVoidAsync("window.registerViewportChangeCallback", DotNetObjectReference.Create(this));
-            var size = await JSRuntime.InvokeAsync<SKSize>("winsize");
-            drawService.SetDevice(size.Width, size.Height);
-        }
-        catch(Exception) {
-        }
+#pragma warning disable BL0016
+        await JSRuntime.InvokeVoidAsync("window.registerViewportChangeCallback", DotNetObjectReference.Create(this));
+        var size = await JSRuntime.InvokeAsync<SKSize>("winsize");
+#pragma warning restore BL0016
+        drawService.SetDevice(size.Width, size.Height);
     }
 
     protected override void OnAfterRender(bool firstRender) {

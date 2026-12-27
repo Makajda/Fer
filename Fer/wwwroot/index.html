@@ -11,6 +11,7 @@
     <link href="manifest.webmanifest" rel="manifest" />
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <link href="favicon.png" rel="icon" type="image/png" />
     <script type="importmap"></script>
 </head>
 
@@ -30,6 +31,10 @@
     </div>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
     <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
+    <script>
+        window.registerViewportChangeCallback = dotnetHelper => window.addEventListener('resize', () => dotnetHelper.invokeMethodAsync('OnResize', window.innerWidth, window.innerHeight));
+        window.winsize = function () { return { width: window.innerWidth, height: window.innerHeight};};
+    </script>
 </body>
 
 </html>

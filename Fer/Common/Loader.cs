@@ -1,10 +1,10 @@
-namespace Fer.Services;
+namespace Fer.Common;
 
-public sealed class MapaService(HttpClient http) {
+public sealed class Loader(HttpClient httpClient) {
     const string dataUrl = "m500.zip";
 
-    private Task<Mapa> loadTask;
-    private Mapa cachedMapa;
+    Task<Mapa> loadTask;
+    Mapa cachedMapa;
 
     public Task<Mapa> GetMapa() {
         if (cachedMapa is not null)
@@ -14,9 +14,9 @@ public sealed class MapaService(HttpClient http) {
         return loadTask ??= LoadInternalAsync();
     }
 
-    private async Task<Mapa> LoadInternalAsync() {
+    async Task<Mapa> LoadInternalAsync() {
         try {
-            var bytes = await http.GetByteArrayAsync(dataUrl);
+            var bytes = await httpClient.GetByteArrayAsync(dataUrl);
             using var memoryStream = new MemoryStream(bytes);
             cachedMapa = Saver.Load(memoryStream);
             return cachedMapa;
@@ -27,4 +27,10 @@ public sealed class MapaService(HttpClient http) {
             throw;
         }
     }
+
+    public async Task<SKBitmap> GetBitmap(string path) {
+        byte[] bytes = await httpClient.GetByteArrayAsync(path);
+        return SKBitmap.Decode(bytes);
+    }
 }
+

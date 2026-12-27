@@ -10,18 +10,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <None Include="wwwroot\m500.zip">
-        <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
-      </None>
-      <None Include="wwwroot\sun.png">
-        <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
-      </None>
-      <None Include="wwwroot\vortex.png">
-        <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
-      </None>
-    </ItemGroup>
-
-    <ItemGroup>
         
         <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
         

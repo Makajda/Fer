@@ -1,63 +1,86 @@
+
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ master ]
+    tags:
+      - 'v*'
   workflow_dispatch:
 
-# Права, необходимые для современного деплоя через GitHub Pages API
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Предотвращает наложение параллельных деплоев
 concurrency:
-  group: "pages"
+  group: github-pages
   cancel-in-progress: false
+
+env:
+  DOTNET_VERSION: '11.0.x'
+  PROJECT_PATH: 'Fer/Fer.csproj'
+  BASE_PATH: '/Fer/'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Setup .NET 11 SDK
-        uses: actions/setup-dotnet@v4
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '11.0.x'
+          dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      # Опционально: раскомментируйте, если включите <RunAOTCompilation>true</RunAOTCompilation>
-      # - name: Install wasm-tools workload
-      #   run: dotnet workload install wasm-tools
+      - name: Check Python
+        run: python3 --version
+
+      - name: Install WebAssembly build tools
+        run: dotnet workload install wasm-tools
 
       - name: Publish Blazor WebAssembly
-        run: dotnet publish Fer/Fer.csproj -c Release -o release --nologo
-
-      - name: Update base-tag and service-worker base for GitHub Pages
         run: |
-          sed -i 's/<base href="\/" \/>/<base href="\/Fer\/" \/>/g' release/wwwroot/index.html
-          sed -i 's/const base = "\/";/const base = "\/Fer\/";/g' release/wwwroot/service-worker.js
+          dotnet publish ${{ env.PROJECT_PATH }} \
+            -c Release \
+            -o release \
+            --nologo
 
-      - name: Create 404.html for SPA routing
+      - name: Configure GitHub Pages base path
+        run: |
+          sed -i "s|<base href=\"/\" />|<base href=\"${BASE_PATH}\" />|" \
+            release/wwwroot/index.html
+
+          if [ -f release/wwwroot/service-worker.js ]; then
+            sed -i "s|const base = \"/\";|const base = \"${BASE_PATH}\";|" \
+              release/wwwroot/service-worker.js
+          fi
+
+          grep '<base href=' release/wwwroot/index.html
+
+      - name: Create 404.html
         run: cp release/wwwroot/index.html release/wwwroot/404.html
 
-      - name: Add .nojekyll file
+      - name: Add .nojekyll
         run: touch release/wwwroot/.nojekyll
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: release/wwwroot
 
   deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    permissions:
+      pages: write
+      id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

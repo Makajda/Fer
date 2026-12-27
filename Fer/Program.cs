@@ -13,6 +13,6 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddScoped<Storage>();
 builder.Services.AddScoped<Settings>();
-builder.Services.AddScoped<MapaService>();
+builder.Services.AddScoped<Loader>();
 
 await builder.Build().RunAsync();
