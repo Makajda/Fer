@@ -1,12 +1,11 @@
 ﻿@page "/"
 
-@inject Blazored.LocalStorage.ISyncLocalStorageService localStorage
-@inject IJSRuntime JSRuntime
+@inject IJSRuntime jsRuntime
 
 @inject Settings settings
 @inject Loader loader
 
-<PageTitle>kedede - fer</PageTitle>
+<PageTitle>Fer</PageTitle>
 
 <div style="display:grid">
     <SKCanvasView @ref=canvasView style="width:100vw;height:100vh;grid-area:1/1" IgnorePixelScaling
@@ -49,21 +48,23 @@
 
     protected override async Task OnInitializedAsync() {
         Mapa mapa = await loader.GetMapa();
-        SKBitmap sun = await loader.GetBitmap("sun.png");
-        SKBitmap vortex = await loader.GetBitmap("vortex.png");
+        SKBitmap sun = await loader.GetBitmap("img/sun.png");
+        SKBitmap vortex = await loader.GetBitmap("img/vortex.png");
         drawService = new(mapa, settings, sun, vortex);
         settings.Resize = drawService.SetMapaSize;
         drawService.SetMapaSize();
 #pragma warning disable BL0016
-        await JSRuntime.InvokeVoidAsync("window.registerViewportChangeCallback", DotNetObjectReference.Create(this));
-        var size = await JSRuntime.InvokeAsync<SKSize>("winsize");
+        await jsRuntime.InvokeVoidAsync("window.registerViewportChangeCallback", DotNetObjectReference.Create(this));
+        var size = await jsRuntime.InvokeAsync<SKSize>("winsize");
 #pragma warning restore BL0016
         drawService.SetDevice(size.Width, size.Height);
     }
 
     protected override void OnAfterRender(bool firstRender) {
-        if (firstRender && canvasView is not null)
+        if (firstRender && canvasView is not null) {
             settings.Redraw = canvasView.Invalidate;
+            canvasView?.Invalidate();
+        }
     }
 
     public void Dispose() => drawService.Dispose();

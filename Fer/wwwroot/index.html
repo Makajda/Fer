@@ -7,21 +7,21 @@
     <title>Fer</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="app.css" />
     <link href="manifest.webmanifest" rel="manifest" />
-    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
-    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-    <link href="favicon.png" rel="icon" type="image/png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="img/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="img/icon-192.png" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
     <script type="importmap"></script>
 </head>
 
 <body>
     <div id="app">
-        <svg class="loading-progress">
-            <circle r="40%" cx="50%" cy="50%" />
-            <circle r="40%" cx="50%" cy="50%" />
-        </svg>
-        <div class="loading-progress-text"></div>
+        <div class="loading">
+            <h2>New Model</h2>
+            <hr />
+            <h4>Loading...</h4>
+        </div>
     </div>
 
     <div id="blazor-error-ui">
@@ -32,8 +32,8 @@
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
     <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
     <script>
-        window.registerViewportChangeCallback = dotnetHelper => window.addEventListener('resize', () => dotnetHelper.invokeMethodAsync('OnResize', window.innerWidth, window.innerHeight));
-        window.winsize = function () { return { width: window.innerWidth, height: window.innerHeight};};
+                window.registerViewportChangeCallback = dotnetHelper => window.addEventListener('resize', () => dotnetHelper.invokeMethodAsync('OnResize', window.innerWidth, window.innerHeight));
+                window.winsize = function () { return { width: window.innerWidth, height: window.innerHeight};};
     </script>
 </body>
 
